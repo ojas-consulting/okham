@@ -1,0 +1,4 @@
+target/release/obj usr/local/bin
+target/release/objstored usr/libexec/okham
+systemd/objstored.service usr/lib/systemd/system
+etc/objstored.conf etc/okham

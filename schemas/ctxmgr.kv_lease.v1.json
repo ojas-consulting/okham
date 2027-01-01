@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A beginning of a prompt that a model engine keeps ready",
+  "description": "ctxmgrd gives every field. `ctx` leaves out what is null, empty or 0 and what few need, unless OKHAM_OUTPUT=full.",
+  "type": "object",
+  "required": [
+    "schema",
+    "lease_id",
+    "state"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ctxmgr.kv_lease.v1"
+    },
+    "lease_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "plan_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "prefix_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "backend": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state": {
+      "description": "held: the engine can bring it back. likely: it has it until it needs the room. All others: the prompt is read as always.",
+      "enum": [
+        "held",
+        "likely",
+        "reading",
+        "not_possible",
+        "denied_pressure",
+        "evicted",
+        "released"
+      ]
+    },
+    "tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "request_fields": {
+      "description": "To be added to each request to the engine.",
+      "type": "object"
+    },
+    "first_turn": {
+      "description": "Messages that have to follow the beginning in each request.",
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "ttl_s": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "hit_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "reused_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "last_used_at": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "What ctxmgrd has done, when it does not show notes",
+  "type": "object",
+  "required": [
+    "ok",
+    "schema"
+  ],
+  "properties": {
+    "ok": {
+      "const": true
+    },
+    "schema": {
+      "const": "ctxmgr.answer.v1"
+    },
+    "id": {
+      "description": "The short name of the note.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "mem_id": {
+      "type": "string"
+    },
+    "taint": {
+      "description": "Of the note. `ctx` only names the level, and only if it is from outside.",
+      "type": [
+        "object",
+        "string"
+      ]
+    },
+    "fresh_epoch": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "redacted": {
+      "description": "Something that looks like a secret was taken out.",
+      "type": "boolean"
+    },
+    "invalidated": {
+      "type": "boolean"
+    },
+    "invalidated_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "raw_handle": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "saved_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "compacted": {
+      "description": "The notes that are now a part of another, or how many.",
+      "type": [
+        "array",
+        "integer"
+      ]
+    },
+    "left": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "backend": {
+      "description": "Which model engine there is, or none.",
+      "type": "string"
+    },
+    "version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "keeps": {
+      "description": "The best that the engine does with the beginning of a prompt.",
+      "enum": [
+        "held",
+        "likely",
+        "not_possible"
+      ]
+    },
+    "frees": {
+      "description": "One beginning can be freed.",
+      "type": "boolean"
+    },
+    "separates_users": {
+      "description": "Nobody can find out through the time it takes what others asked.",
+      "type": "boolean"
+    },
+    "leases": {
+      "type": "array"
+    },
+    "pool_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pool_cap_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "used_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "room_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "requests": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "prompt_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "reused_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "prompt_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "saved_ms": {
+      "description": "An estimate: from the time that reading the beginning took.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "trouble": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

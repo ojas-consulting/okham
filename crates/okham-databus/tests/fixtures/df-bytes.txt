@@ -1,0 +1,4 @@
+Type       1B-blocks         Used        Avail Use% Filesystem      Mounted on
+ext4     42058584064  13024980992  27273433088  33% /dev/sda1       /
+cifs   1000000000000 400000000000 600000000000  40% //nas/my share  /mnt/our "files"
+proc               0            0            0    - proc            /proc

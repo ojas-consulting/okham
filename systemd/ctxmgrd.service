@@ -1,0 +1,49 @@
+# ST-CORE.8: unprivileged daemon. See systemd/okham.slice for where tasks run.
+[Unit]
+Description=okham memory plane (ctxmgrd)
+# capsd says what an agent task may do, objstored what has changed. Without them tasks are
+# refused, and the files themselves are looked at.
+Wants=capsd.service objstored.service
+After=capsd.service objstored.service
+
+[Service]
+Type=notify
+# More options. The file says which there are.
+EnvironmentFile=-/etc/okham/ctxmgrd.conf
+ExecStart=/usr/libexec/okham/ctxmgrd --socket=/run/okham/ctxmgr/ctxmgr.sock --audit-log=/var/log/okham/ctxmgr/audit.jsonl $CTXMGRD_OPTIONS
+User=okham-ctx
+Group=okham-ctx
+Restart=on-failure
+RestartSec=1
+WatchdogSec=30
+RuntimeDirectory=okham/ctxmgr
+StateDirectory=okham/ctxmgr
+StateDirectoryMode=0750
+# Who was refused.
+LogsDirectory=okham/ctxmgr
+LogsDirectoryMode=0750
+
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectControlGroups=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictAddressFamilies=AF_UNIX
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

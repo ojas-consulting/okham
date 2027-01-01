@@ -1,0 +1,14 @@
+# audit-ingestd begins a new file itself, and each file says how the one before it ended. A file
+# that logrotate moved or emptied would break that chain. This rule never comes true, and refuses
+# if somebody forces logrotate. logrotate takes only one rule for a file: one with a wildcard that
+# also matches these files is named as an error and left out, for all files that it is about.
+# /usr/share/doc/okham-audit/README.Debian says what to do then. Where this rule is not read
+# first, the files still can only grow (`lsattr`), so logrotate cannot move or empty them either.
+/var/log/okham/audit/audit.seg.*.jsonl {
+    size 1000000G
+    missingok
+    prerotate
+        echo "okham-audit: audit-ingestd begins a new file itself" >&2
+        exit 1
+    endscript
+}

@@ -1,0 +1,1 @@
+{"schema":"df.filesystem.v1","columns":["source","target","fstype","size_bytes","used_bytes","avail_bytes","use_pct"],"rows":[["/dev/sda1","/","ext4",42058584064,13024980992,27273433088,33],["//nas/my share","/mnt/our \"files\"","cifs",1000000000000,400000000000,600000000000,40],["proc","/proc","proc",0,0,0,null]],"exit":0}

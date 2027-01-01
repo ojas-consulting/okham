@@ -1,0 +1,9 @@
+# README.md, layout policy: nothing of okham goes into /usr/bin. /usr/local/bin is the
+# other directory that every user has in PATH.
+okham-rollback-btrfs: dir-in-usr-local [usr/local/bin/]
+okham-rollback-btrfs: file-in-usr-local [usr/local/bin/*]
+okham-rollback-btrfs: file-in-unusual-dir [usr/local/bin/*]
+# It asks whether a unit runs, and changes none.
+okham-rollback-btrfs: maintainer-script-calls-systemctl [postinst:*]
+# It compares the packages of two states, and one of them is a snapshot.
+okham-rollback-btrfs: uses-dpkg-database-directly [usr/libexec/okham/rollbackd]

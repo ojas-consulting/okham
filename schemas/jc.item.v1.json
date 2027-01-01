@@ -1,0 +1,5 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One item of a command that `jc` can read; its fields are in jc's documentation",
+  "type": "object"
+}

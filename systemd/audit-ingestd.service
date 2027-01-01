@@ -1,0 +1,46 @@
+# ST-CORE.8: unprivileged daemon. See systemd/okham.slice for where tasks run.
+[Unit]
+Description=okham audit log writer (audit-ingestd)
+# Who changes something waits for it, so it is there before them and after them.
+Before=planbusd.service rollbackd.service capsd.service objstored.service ctxmgrd.service audit-bridge.service
+
+[Service]
+Type=notify
+# More options. The file says which there are.
+EnvironmentFile=-/etc/okham/audit-ingestd.conf
+ExecStart=/usr/libexec/okham/audit-ingestd --socket=/run/okham/audit-ingest/audit-ingest.sock --allow-user=okham-obj --allow-user=okham-ctx $AUDIT_INGESTD_OPTIONS
+User=okham-audit
+Group=okham-audit
+Restart=on-failure
+RestartSec=1
+WatchdogSec=30
+RuntimeDirectory=okham/audit-ingest
+LogsDirectory=okham/audit
+LogsDirectoryMode=0750
+
+NoNewPrivileges=yes
+# Marks its files as ones that only grow. It can do nothing else with that.
+CapabilityBoundingSet=CAP_LINUX_IMMUTABLE
+AmbientCapabilities=CAP_LINUX_IMMUTABLE
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectControlGroups=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictAddressFamilies=AF_UNIX
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

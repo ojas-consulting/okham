@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A command that may be different for an agent",
+  "type": "object",
+  "required": [
+    "name",
+    "status",
+    "shim"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "description": "As semantic_status in compat.entry.v1.",
+      "enum": [
+        "identical",
+        "structured_default",
+        "dry_run_default",
+        "renamed_alias"
+      ]
+    },
+    "shim": {
+      "description": "Whether there is a shim. Without one it is the program itself that runs.",
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}

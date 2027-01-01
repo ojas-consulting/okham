@@ -1,0 +1,62 @@
+# ST-CORE.8: unprivileged daemon. See systemd/okham.slice for where tasks run.
+[Unit]
+Description=okham query plane (objstored)
+# It says what an agent task may do. Without it only tasks are refused.
+Wants=capsd.service
+After=capsd.service
+
+[Service]
+Type=notify
+# More options. The file says which there are.
+EnvironmentFile=-/etc/okham/objstored.conf
+ExecStart=/usr/libexec/okham/objstored --socket=/run/okham/objstore/objstore.sock --audit-log=/var/log/okham/objstore/audit.jsonl --plane-user=okham-ctx $OBJSTORED_OPTIONS
+User=okham-obj
+Group=okham-obj
+# Agent tasks see packages, units, their own processes and the files below the paths in
+# their manifest, as far as this user can read them. --task-tables opens more.
+# To read the journal, for its `logs` table.
+SupplementaryGroups=systemd-journal
+Restart=on-failure
+RestartSec=1
+WatchdogSec=30
+RuntimeDirectory=okham/objstore
+StateDirectory=okham/objstore
+StateDirectoryMode=0750
+# Who asked what, and who was refused.
+LogsDirectory=okham/objstore
+LogsDirectoryMode=0750
+
+# Every query is a process of its own with at most 256 MiB. One that is stopped for
+# lack of memory must not end the service.
+MemoryMax=2G
+MemorySwapMax=0
+CPUQuota=200%
+TasksMax=512
+OOMPolicy=continue
+
+# AF_NETLINK and a readable /home are for its `sockets` and `files` tables.
+# Without PrivateTmp= and ProtectKernelModules= on purpose: they would put an empty /tmp and
+# a closed /usr/lib/modules in front of `files`. ProtectSystem= makes both read-only, and
+# loading a module needs a capability and a system call that are not here.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateDevices=yes
+ProtectControlGroups=yes
+ProtectKernelTunables=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

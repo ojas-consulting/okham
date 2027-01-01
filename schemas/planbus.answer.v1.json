@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "What planbusd says when it is not about one plan as a whole",
+  "type": "object",
+  "required": [
+    "ok",
+    "schema"
+  ],
+  "properties": {
+    "ok": {
+      "const": true
+    },
+    "schema": {
+      "const": "planbus.answer.v1"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "order": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "clones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "branch_id"
+        ],
+        "properties": {
+          "clone_id": {
+            "type": "string"
+          },
+          "branch_id": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "discarded": {
+      "const": true
+    },
+    "bytes_reclaimed": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false
+}

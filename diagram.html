@@ -1,0 +1,161 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Agent-Native Debian — redesign stack</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f8fafc;
+    --fg: #172033;
+    --muted: #5b6475;
+    --line: #64748b;
+    --neutral: #e2e8f0;
+    --input: #bfdbfe;
+    --process: #c7d2fe;
+    --storage: #99f6e4;
+    --external: #fde68a;
+    --risk: #fecaca;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a;
+      --fg: #e5e7eb;
+      --muted: #a3adbd;
+      --line: #94a3b8;
+      --neutral: #334155;
+      --input: #1d4ed8;
+      --process: #4338ca;
+      --storage: #0f766e;
+      --external: #92400e;
+      --risk: #991b1b;
+    }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font:
+      14px/1.4 ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+  }
+  main {
+    max-width: 1240px;
+    margin: 24px auto;
+    padding: 0 20px;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .title { font-size: 22px; font-weight: 650; fill: var(--fg); }
+  .subtitle { font-size: 13px; fill: var(--muted); }
+  .label { font-size: 14px; font-weight: 600; fill: var(--fg); }
+  .small { font-size: 11.5px; fill: var(--muted); }
+  .node { stroke: var(--line); stroke-width: 1; }
+  .neutral { fill: var(--neutral); }
+  .input { fill: var(--input); }
+  .process { fill: var(--process); }
+  .storage { fill: var(--storage); }
+  .external { fill: var(--external); }
+  .risk { fill: var(--risk); }
+  .edge { stroke: var(--line); stroke-width: 1.5; fill: none; }
+  .elabel { font-size: 11px; fill: var(--muted); }
+</style>
+<main>
+  <svg viewBox="0 0 1200 780" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Agent-native Debian architecture stack">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="var(--line)" />
+      </marker>
+    </defs>
+
+    <text class="title" x="40" y="38">Agent-Native Debian — redesign stack</text>
+    <text class="subtitle" x="40" y="58">Scarce resources: context · round trips · certainty — Debian base retained, interface and control layers redesigned</text>
+
+    <!-- edges first -->
+    <path class="edge" d="M440,124 V168" marker-end="url(#arr)" />
+    <path class="edge" d="M240,252 V272 H180 V296" marker-end="url(#arr)" />
+    <path class="edge" d="M460,252 V296" marker-end="url(#arr)" />
+    <path class="edge" d="M680,252 V272 H730 V296" marker-end="url(#arr)" />
+    <path class="edge" d="M180,210 H40 V486 H96" marker-end="url(#arr)" />
+    <path class="edge" d="M700,210 H860 V486 H804" marker-end="url(#arr)" />
+    <path class="edge" d="M250,532 V576" marker-end="url(#arr)" />
+    <path class="edge" d="M640,532 V576" marker-end="url(#arr)" />
+    <path class="edge" d="M830,392 V576" marker-end="url(#arr)" />
+    <text class="elabel" x="838" y="500">KV-cache pin (shared GPU)</text>
+    <path class="edge" d="M840,346 H896" marker-end="url(#arr)" />
+    <path class="edge" d="M800,486 H960 V414" marker-end="url(#arr)" />
+    <path class="edge" d="M1020,410 V456" marker-end="url(#arr)" />
+
+    <!-- agent -->
+    <rect class="node external" x="300" y="64" width="280" height="60" rx="10" />
+    <text class="label" x="440" y="90" text-anchor="middle">AGENT — primary user</text>
+    <text class="small" x="440" y="108" text-anchor="middle">plans, budgets, success checks</text>
+
+    <!-- interaction plane -->
+    <rect class="node process" x="180" y="170" width="520" height="82" rx="10" />
+    <text class="label" x="440" y="196" text-anchor="middle">Interaction plane — planbus</text>
+    <text class="small" x="440" y="214" text-anchor="middle">whole plans · budgets · push events ·</text>
+    <text class="small" x="440" y="230" text-anchor="middle">speculative pre-execution in clones</text>
+
+    <!-- planes row -->
+    <rect class="node storage" x="60" y="300" width="240" height="92" rx="10" />
+    <text class="label" x="180" y="326" text-anchor="middle">Query — objstore</text>
+    <text class="small" x="180" y="344" text-anchor="middle">one DB: files · procs · logs</text>
+    <text class="small" x="180" y="360" text-anchor="middle">provenance · handles for big sets</text>
+
+    <rect class="node process" x="340" y="300" width="240" height="92" rx="10" />
+    <text class="label" x="460" y="326" text-anchor="middle">Output — databus</text>
+    <text class="small" x="460" y="344" text-anchor="middle">structured data &amp; errors</text>
+    <text class="small" x="460" y="360" text-anchor="middle">no TTY theatre by default</text>
+
+    <rect class="node storage" x="620" y="300" width="220" height="92" rx="10" />
+    <text class="label" x="730" y="326" text-anchor="middle">Memory — ctxmgr</text>
+    <text class="small" x="730" y="344" text-anchor="middle">context → notes → index → raw</text>
+    <text class="small" x="730" y="360" text-anchor="middle">loads right facts per step</text>
+
+    <!-- control core -->
+    <rect class="node process" x="100" y="440" width="300" height="92" rx="10" />
+    <text class="label" x="250" y="466" text-anchor="middle">Reliability — rollback</text>
+    <text class="small" x="250" y="484" text-anchor="middle">dry-run default · CoW snapshot</text>
+    <text class="small" x="250" y="500" text-anchor="middle">auto-rollback · machine clones</text>
+
+    <rect class="node risk" x="480" y="440" width="320" height="92" rx="10" />
+    <text class="label" x="640" y="466" text-anchor="middle">Security — caps</text>
+    <text class="small" x="640" y="484" text-anchor="middle">per-task capabilities · hard budgets</text>
+    <text class="small" x="640" y="500" text-anchor="middle">taint tags: external text ≠ command</text>
+
+    <!-- debian base -->
+    <rect class="node neutral" x="60" y="580" width="780" height="80" rx="10" />
+    <text class="label" x="450" y="608" text-anchor="middle">Debian base — retained</text>
+    <text class="small" x="450" y="626" text-anchor="middle">kernel · cgroups v2 · btrfs/ZFS · systemd · apt · POSIX surface (familiar names kept)</text>
+
+    <!-- audit lane -->
+    <rect class="node input" x="900" y="300" width="240" height="110" rx="10" />
+    <text class="label" x="1020" y="330" text-anchor="middle">Audit plane</text>
+    <text class="small" x="1020" y="348" text-anchor="middle">human-readable summaries</text>
+    <text class="small" x="1020" y="364" text-anchor="middle">signed · append-only</text>
+    <text class="small" x="1020" y="380" text-anchor="middle">redaction policy</text>
+
+    <rect class="node external" x="900" y="460" width="240" height="64" rx="10" />
+    <text class="label" x="1020" y="486" text-anchor="middle">HUMAN</text>
+    <text class="small" x="1020" y="504" text-anchor="middle">verifies · merges · grants</text>
+
+    <!-- legend -->
+    <rect class="node external" x="60" y="700" width="26" height="16" rx="4" />
+    <text class="small" x="94" y="713">external actor</text>
+    <rect class="node process" x="200" y="700" width="26" height="16" rx="4" />
+    <text class="small" x="234" y="713">redesigned plane</text>
+    <rect class="node storage" x="360" y="700" width="26" height="16" rx="4" />
+    <text class="small" x="394" y="713">state / memory</text>
+    <rect class="node risk" x="500" y="700" width="26" height="16" rx="4" />
+    <text class="small" x="534" y="713">security boundary</text>
+    <rect class="node neutral" x="680" y="700" width="26" height="16" rx="4" />
+    <text class="small" x="714" y="713">retained base</text>
+  </svg>
+</main>

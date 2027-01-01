@@ -1,0 +1,25 @@
+#!/bin/sh
+set -e
+# The slice of all plans stays when they have ended, and a step that still runs has nobody
+# any more who looks after it.
+if [ "$1" = remove ] && [ -d /run/systemd/system ]; then
+    if grep -q /okhamplan.slice/ /proc/self/cgroup; then
+        # This is that step.
+        systemd-run --quiet --collect --unit=okham-planbus-removed \
+            --description="end what is left of plans" /bin/sh -c \
+            'while [ -n "$(find /sys/fs/cgroup/okhamplan.slice -name "*.service" 2>/dev/null)" ]
+            do sleep 1; done; systemctl stop okhamplan.slice; systemctl reset-failed "okhamplan-*"' || true
+    else
+        deb-systemd-invoke stop okhamplan-restart.service okhamplan.slice >/dev/null 2>&1 || true
+        # A step that was stopped counts as failed, and systemd would remember it.
+        systemctl reset-failed "okhamplan-*" 2>/dev/null || true
+    fi
+fi
+# The history of plans. The audit log in /var/log/okham stays.
+if [ "$1" = purge ]; then
+    rm -rf --one-file-system /var/lib/okham/planbus
+    rmdir --ignore-fail-on-non-empty /var/lib/okham 2>/dev/null || true
+fi
+# dpkg takes the directory away if it is empty now, and Debian always has it.
+[ -d /usr/local/bin ] || install -d -m 0755 /usr/local/bin
+#DEBHELPER#

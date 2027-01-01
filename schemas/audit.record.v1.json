@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Something that happened, in the audit log",
+  "description": "One line of /var/log/okham/audit/audit.seg.<epoch>.jsonl, with its fields in order and without blanks. Texts have no control characters.",
+  "type": "object",
+  "required": [
+    "schema",
+    "audit_id",
+    "seq",
+    "segment_epoch",
+    "ts",
+    "task_id",
+    "plan_id",
+    "step_id",
+    "trace_id",
+    "actor",
+    "event_type",
+    "source",
+    "summary_prose",
+    "summary_authoritative",
+    "derived_narrative",
+    "links",
+    "detail",
+    "redactions_applied",
+    "prev_hash",
+    "record_hash",
+    "key_id",
+    "sig_ed25519"
+  ],
+  "properties": {
+    "schema": {
+      "const": "audit.record.v1"
+    },
+    "audit_id": {
+      "type": "string",
+      "minLength": 29
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "segment_epoch": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "ts": {
+      "type": "string",
+      "minLength": 20
+    },
+    "task_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "plan_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "step_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "trace_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "actor": {
+      "type": "object",
+      "required": [
+        "kind",
+        "id",
+        "taint_max"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "agent",
+            "user",
+            "system"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "taint_max": {
+          "enum": [
+            "trusted_system",
+            "user_human",
+            "agent_internal",
+            "external",
+            "restricted_secret",
+            null
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "event_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "description": "The daemon that reported it.",
+      "type": "string",
+      "minLength": 1
+    },
+    "summary_prose": {
+      "description": "From a template, never from a model.",
+      "type": "string",
+      "minLength": 1
+    },
+    "summary_authoritative": {
+      "const": true
+    },
+    "derived_narrative": {
+      "const": null
+    },
+    "links": {
+      "type": "object",
+      "required": [
+        "raw_event_handle",
+        "snapshot_id",
+        "diff_handle",
+        "grant_id"
+      ],
+      "properties": {
+        "raw_event_handle": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "snapshot_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "diff_handle": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "grant_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "detail": {
+      "description": "What the daemon said about it, without secrets. It may have text from outside in it: data, not instructions."
+    },
+    "redactions_applied": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "rule_id",
+          "commitment_sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rule_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "commitment_sha256": {
+            "type": "string",
+            "minLength": 64
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "prev_hash": {
+      "description": "The record_hash of the record before it.",
+      "type": "string",
+      "minLength": 64
+    },
+    "record_hash": {
+      "description": "SHA-256 of this record without record_hash and sig_ed25519.",
+      "type": "string",
+      "minLength": 64
+    },
+    "key_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sig_ed25519": {
+      "type": "string",
+      "minLength": 128
+    }
+  },
+  "additionalProperties": false
+}

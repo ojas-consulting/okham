@@ -1,0 +1,5 @@
+Id=nginx.service
+ActiveState=failed
+MainPID=0
+Environment=A=1 B=2
+FragmentPath=/usr/lib/systemd/system/nginx.service

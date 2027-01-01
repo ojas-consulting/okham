@@ -1,0 +1,2 @@
+# An error envelope is made once per failed call and carries what an agent needs.
+large-error-threshold = 256

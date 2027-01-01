@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rows, or a handle to them",
+  "type": "object",
+  "required": [
+    "ok",
+    "schema",
+    "rows",
+    "meta"
+  ],
+  "properties": {
+    "ok": {
+      "const": true
+    },
+    "schema": {
+      "const": "objstore.query_result.v1"
+    },
+    "rows": {
+      "anyOf": [
+        {
+          "const": 0
+        },
+        {
+          "type": "array"
+        }
+      ]
+    },
+    "handle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "truncated": {
+      "type": "boolean"
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "matches": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bytes": {
+          "type": "number"
+        },
+        "bytes_stored": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "format": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expires_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "elapsed_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped_ephemeral": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "taint_summary": {
+          "type": "object",
+          "required": [
+            "max_level"
+          ],
+          "properties": {
+            "max_level": {
+              "enum": [
+                "trusted_system",
+                "user_human",
+                "agent_internal",
+                "external",
+                "restricted_secret"
+              ]
+            }
+          }
+        },
+        "sample": {
+          "type": "array"
+        },
+        "denied_dirs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "denied_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unreadable_columns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "column",
+              "rows"
+            ],
+            "properties": {
+              "column": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rows": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "limited_to": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

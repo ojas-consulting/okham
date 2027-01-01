@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Something that is remembered",
+  "type": "object",
+  "required": [
+    "schema",
+    "mem_id",
+    "tier",
+    "kind",
+    "task_id",
+    "content",
+    "summary",
+    "token_count",
+    "source_refs",
+    "snapshot_epoch",
+    "taint",
+    "freshness",
+    "superseded_by",
+    "created_at",
+    "valid_until"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ctxmgr.item.v1"
+    },
+    "mem_id": {
+      "type": "string"
+    },
+    "tier": {
+      "enum": [
+        "window",
+        "notes",
+        "index",
+        "raw"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "fact",
+        "decision",
+        "constraint",
+        "lesson"
+      ]
+    },
+    "task_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "content": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "token_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "snapshot_epoch": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "taint": {
+      "type": "object",
+      "required": [
+        "level"
+      ],
+      "properties": {
+        "level": {
+          "enum": [
+            "trusted_system",
+            "user_human",
+            "agent_internal",
+            "external",
+            "restricted_secret"
+          ]
+        },
+        "origin_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "secret",
+              "pii",
+              "untrusted_text"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "freshness": {
+      "enum": [
+        "fresh",
+        "stale"
+      ]
+    },
+    "stale_why": {
+      "description": "Why it does not hold any more.",
+      "type": "string"
+    },
+    "superseded_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "valid_until": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

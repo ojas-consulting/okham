@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One item of output, or a table of items",
+  "type": "object",
+  "required": [
+    "ok",
+    "schema",
+    "payload_schema",
+    "seq",
+    "ts",
+    "kind",
+    "taint",
+    "data"
+  ],
+  "properties": {
+    "ok": {
+      "type": "boolean"
+    },
+    "schema": {
+      "const": "databus.record.v1"
+    },
+    "payload_schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "ts": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "step_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "record",
+        "summary",
+        "handle",
+        "error",
+        "advisory",
+        "event"
+      ]
+    },
+    "taint": {
+      "type": "object",
+      "required": [
+        "level"
+      ],
+      "properties": {
+        "level": {
+          "enum": [
+            "trusted_system",
+            "user_human",
+            "agent_internal",
+            "external",
+            "restricted_secret"
+          ]
+        },
+        "origin_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "secret",
+              "pii",
+              "untrusted_text"
+            ]
+          }
+        }
+      }
+    },
+    "data": {}
+  }
+}

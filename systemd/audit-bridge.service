@@ -1,0 +1,42 @@
+# ST-CORE.8: privileged daemon. Runs as root with the capabilities listed below
+# and no others.
+[Unit]
+Description=okham kernel audit bridge (audit-bridge)
+After=audit-ingestd.service
+Wants=audit-ingestd.service
+
+[Service]
+Type=notify
+ExecStart=/usr/libexec/okham/audit-bridge
+Restart=on-failure
+RestartSec=1
+WatchdogSec=30
+LogsDirectory=okham/audit-bridge
+LogsDirectoryMode=0750
+
+# CAP_AUDIT_READ reads what the kernel reports, next to auditd. CAP_SYSLOG reads the log of the
+# kernel (/dev/kmsg), where it says how many reports it threw away.
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_AUDIT_READ CAP_SYSLOG
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+DevicePolicy=closed
+DeviceAllow=/dev/kmsg r
+ProtectControlGroups=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

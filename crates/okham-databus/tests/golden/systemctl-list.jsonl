@@ -1,0 +1,1 @@
+{"schema":"systemd.unit.v1","same":{"load":"loaded"},"columns":["unit","active","sub","description"],"rows":[["nginx.service","failed","failed","A high performance web server and a reverse proxy server"],["dbus.service","active","running","D-Bus System Message Bus"],["systemd-journald.service","active","running","Journal Service"]],"exit":0}

@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+# Tasks end first, while there is still a program that takes their AppArmor profiles out of the
+# kernel. An upgrade leaves them alone.
+if [ "$1" = remove ] && [ -d /run/systemd/system ]; then
+    for task in /run/okham/tasks/t-*; do
+        [ ! -d "$task" ] || /usr/local/bin/cap task revoke "${task##*/}" >/dev/null || true
+    done
+    # The slice of all of them would stay.
+    deb-systemd-invoke stop okham.slice >/dev/null || true
+fi
+#DEBHELPER#

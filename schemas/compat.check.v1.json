@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The registry of commands matches what is installed",
+  "type": "object",
+  "required": [
+    "commands",
+    "shims"
+  ],
+  "properties": {
+    "commands": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "shims": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false
+}

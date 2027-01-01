@@ -1,0 +1,6 @@
+#!/bin/sh
+# needrestart runs this instead of `systemctl restart planbusd.service`, which would end
+# every plan. The upgrade that it runs after can be a step of one.
+if [ -x /usr/share/okham/planbus/restart-planbusd ]; then
+    exec /usr/share/okham/planbus/restart-planbusd
+fi

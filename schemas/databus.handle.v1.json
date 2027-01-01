@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Where a result is that is too large to print",
+  "type": "object",
+  "required": [
+    "handle"
+  ],
+  "properties": {
+    "handle": {
+      "description": "For `objstore`, such as objstore://q/<id>.",
+      "type": "string",
+      "minLength": 1
+    },
+    "meta": {
+      "description": "What the program says about it, such as the number of rows.",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

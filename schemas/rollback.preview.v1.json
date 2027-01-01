@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "What an action would change",
+  "type": "object",
+  "required": [
+    "schema",
+    "how",
+    "ok"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rollback.preview.v1"
+    },
+    "how": {
+      "description": "The simulation that was asked, or clone if the action ran in a copy of the system.",
+      "type": "string"
+    },
+    "ok": {
+      "description": "Whether it went well there.",
+      "type": "boolean"
+    },
+    "degraded": {
+      "description": "The copy was only a layer above the system.",
+      "type": "boolean"
+    },
+    "files": {
+      "description": "How many files, all of them. Without this nobody looked at files.",
+      "type": "object",
+      "required": [
+        "added",
+        "modified",
+        "removed"
+      ],
+      "properties": {
+        "added": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "modified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "removed": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "why": {
+      "type": "string"
+    },
+    "hint": {
+      "type": "string"
+    },
+    "output": {
+      "description": "What it said. Without it if all went well and packages say more.",
+      "type": "string"
+    },
+    "omitted_lines": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "downloads": {
+      "type": "string"
+    },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "more_packages": {
+      "description": "Where all of them are, if packages has not all.",
+      "type": "string"
+    },
+    "package_files": {
+      "description": "How many files belong to the packages. No list has them.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "added": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "modified": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "removed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "services": {
+      "description": "What it asks of systemd. Nothing of that was tried.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "checks_failed": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "checks_not_tried": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "handle": {
+      "description": "Every file, with change and path.",
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

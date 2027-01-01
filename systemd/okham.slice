@@ -1,0 +1,13 @@
+# ST-CORE.8: the slice that holds every agent task, and nothing else.
+#
+# The control daemons stay in system.slice. In here they would share the tasks'
+# limits, and stopping this slice to stop all tasks would stop them too.
+[Unit]
+Description=okham agent tasks
+Before=slices.target
+
+[Slice]
+CPUAccounting=yes
+MemoryAccounting=yes
+TasksAccounting=yes
+IOAccounting=yes

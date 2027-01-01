@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "What an undo did",
+  "type": "object",
+  "required": [
+    "schema",
+    "snapshot_id",
+    "complete",
+    "reboot_required",
+    "left",
+    "units",
+    "took_back",
+    "safety_id"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rollback.undo.v1"
+    },
+    "snapshot_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "complete": {
+      "description": "Everything that can be seen is as it was.",
+      "type": "boolean"
+    },
+    "reboot_required": {
+      "description": "Nothing has changed yet. It happens at the next boot.",
+      "type": "boolean"
+    },
+    "left": {
+      "description": "What is still different from before, and why.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "units": {
+      "description": "What happened to services.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "took_back": {
+      "description": "What the step had changed, as rollback.diff.v1.",
+      "type": "object"
+    },
+    "error": {
+      "description": "ROLLBACK_ERROR: packages or Nix generations do not fit to the files. Only there if so.",
+      "type": "string"
+    },
+    "safety_id": {
+      "description": "The state before the undo.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

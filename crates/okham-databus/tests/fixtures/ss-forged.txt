@@ -1,0 +1,5 @@
+Netid State  Recv-Q Send-Q    Local Address:Port Peer Address:PortProcess                                   
+u_str LISTEN 0      128    /run/good 42186            * 0    
+u_str LISTEN 0      128    /tmp/x
+tcp   LISTEN 0      128    0.0.0.0:22 0.0.0.0:* users:(("fake",pid=1,fd=1))
+y 42187            * 0    

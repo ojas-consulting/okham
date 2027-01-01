@@ -1,0 +1,9 @@
+# README.md, layout policy: nothing of okham goes into /usr/bin. /usr/local/bin is the
+# other directory that every user has in PATH.
+okham-databus: dir-in-usr-local [usr/local/bin/]
+okham-databus: file-in-usr-local [usr/local/bin/*]
+okham-databus: file-in-unusual-dir [usr/local/bin/*]
+# One package for the program, the library and its header (ST-DAT.17). The library is small,
+# and nothing else in Debian links with it.
+okham-databus: link-to-shared-library-in-wrong-package usr/lib/*/libdatabus.so.0 [usr/lib/*/libdatabus.so]
+okham-databus: package-name-doesnt-match-sonames libdatabus0

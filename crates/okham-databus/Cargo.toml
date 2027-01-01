@@ -1,0 +1,17 @@
+[package]
+name = "okham-databus"
+description = "Output plane: structured records instead of terminal output (ST-DAT)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+okham-core = { path = "../okham-core" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { version = "1.1", default-features = false, features = ["std", "fs", "pipe", "process"] }
+
+[lints]
+workspace = true

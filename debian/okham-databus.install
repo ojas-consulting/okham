@@ -1,0 +1,4 @@
+target/release/databus usr/local/bin
+target/release/libdatabus.so.0 usr/lib/${DEB_HOST_MULTIARCH}
+crates/okham-libdatabus/include/databus.h usr/include
+schemas/*.json usr/share/okham/schemas

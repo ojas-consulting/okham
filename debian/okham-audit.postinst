@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+# Without auditd the kernel has no rules, and reports only what AppArmor refuses.
+if [ "$1" = configure ] && [ -d /run/systemd/system ] && command -v augenrules >/dev/null; then
+    augenrules --load >/dev/null 2>&1 || echo "okham-audit: \`augenrules --load\` did not work. The kernel does not report what agent tasks do." >&2
+fi
+# From now on the daemons write here. What they wrote before can have secrets in it, and that is
+# for a person to decide. It is said once, when the package is new.
+if [ "$1" = configure ] && [ -z "$2" ] && ls /var/log/okham/*/audit.jsonl* >/dev/null 2>&1; then
+    echo "okham-audit: the logs that the okham daemons wrote until now can have SECRETS in plain text:" >&2
+    /usr/local/bin/audit-admin old-logs >&2 || true
+fi
+#DEBHELPER#

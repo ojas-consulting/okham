@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A whole plan, as `plan submit` takes it",
+  "type": "object",
+  "required": [
+    "steps"
+  ],
+  "properties": {
+    "schema": {
+      "const": "planbus.plan.v1"
+    },
+    "plan_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "mode": {
+      "enum": [
+        "execute",
+        "dry_run"
+      ]
+    },
+    "dry_run_first": {
+      "type": "boolean"
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    },
+    "notify": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "speculative": {
+      "type": "boolean"
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "confidence",
+          "steps"
+        ],
+        "properties": {
+          "branch_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0
+          },
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/step"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "speculative_min_confidence": {
+      "type": "number",
+      "minimum": 0
+    },
+    "speculative_budget_fraction": {
+      "type": "number",
+      "minimum": 0
+    },
+    "clone_count": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "step": {
+      "type": "object",
+      "properties": {
+        "step_id": {
+          "type": "string",
+          "minLength": 3
+        },
+        "cmd": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "argv": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "cwd": {
+          "type": "string",
+          "minLength": 1
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "budget": {
+          "$ref": "#/$defs/budget"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/check"
+          }
+        },
+        "check_timeout_s": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rollback_on_fail": {
+          "type": "boolean"
+        },
+        "non_snapshot_atomic": {
+          "description": "It changes something outside this system, so nothing can undo it.",
+          "type": "boolean"
+        },
+        "impact_class": {
+          "enum": [
+            "read_only",
+            "user_tmp",
+            "user_data",
+            "system_package",
+            "system_config",
+            "system_service"
+          ]
+        },
+        "taint_inputs": {
+          "type": "array"
+        }
+      },
+      "additionalProperties": false
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "time_s": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "mem_mb": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cpu_quota_pct": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pids": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cost_usd": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "check": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "objstore_sql",
+                "systemd_active",
+                "http",
+                "json_assert",
+                "file_exists_hash"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

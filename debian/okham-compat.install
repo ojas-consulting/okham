@@ -1,0 +1,5 @@
+target/release/compat usr/local/bin
+target/release/okham-shim usr/local/okham
+crates/okham-compat/path.sh usr/local/okham
+share/compat/registry.json etc/okham/compat
+etc/okham-compat.sh etc/profile.d

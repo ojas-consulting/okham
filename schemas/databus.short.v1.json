@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One line of an answer, in the short form",
+  "description": "`databus.record.v1` without what goes without saying. No `taint`: external. No `schema`: lines are raw.lines.v1. The last line has `exit` or is a databus.error.v1.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "description": "Of the data or of each row.",
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "summary",
+        "handle",
+        "error",
+        "advisory",
+        "event"
+      ]
+    },
+    "taint": {
+      "enum": [
+        "trusted_system",
+        "user_human",
+        "agent_internal",
+        "external",
+        "restricted_secret"
+      ]
+    },
+    "origin_id": {
+      "description": "Where the data comes from, if a pipeline said so.",
+      "type": "string",
+      "minLength": 1
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "secret",
+          "pii",
+          "untrusted_text"
+        ]
+      }
+    },
+    "data": {},
+    "same": {
+      "description": "Columns with the same value in every row.",
+      "type": "object"
+    },
+    "dir": {
+      "description": "Every `path` in the rows is below it.",
+      "type": "string",
+      "minLength": 1
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rows": {
+      "anyOf": [
+        {
+          "const": 0
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "stream": {
+      "const": "stderr"
+    },
+    "omitted": {
+      "description": "So many lines are missing before these.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ansi_stripped": {
+      "const": true
+    },
+    "incomplete": {
+      "const": true
+    },
+    "exit": {
+      "type": "integer"
+    },
+    "shown": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "stored": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "handle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "truncated": {
+      "const": true
+    },
+    "meta": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

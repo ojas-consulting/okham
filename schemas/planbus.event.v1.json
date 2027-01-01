@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Something that happened to a plan",
+  "type": "object",
+  "required": [
+    "seq",
+    "type",
+    "summary"
+  ],
+  "properties": {
+    "schema": {
+      "const": "planbus.event.v1"
+    },
+    "event_id": {
+      "type": "string"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "ts": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "plan.accepted",
+        "plan.dry_run.ready",
+        "plan.done",
+        "plan.aborted",
+        "step.started",
+        "step.succeeded",
+        "step.check.passed",
+        "step.check.failed",
+        "step.rolled_back",
+        "step.failed",
+        "budget.warning",
+        "budget.exhausted",
+        "speculative.ready",
+        "speculative.hit",
+        "speculative.miss",
+        "grant.required",
+        "grant.resolved",
+        "rollback.error",
+        "EVENTS_GAP"
+      ]
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "plan_id": {
+      "type": "string"
+    },
+    "step_id": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "rolled_back": {
+      "type": "boolean"
+    },
+    "snapshot_id": {
+      "type": "string"
+    },
+    "error_ref": {
+      "type": "string"
+    },
+    "audit_id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

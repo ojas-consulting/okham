@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+if [ "$1" = purge ]; then
+    # rollbackd has the whole disk in /run/okham/pool, on btrfs with the system that runs.
+    rm -rf --one-file-system /run/okham || true
+fi
+# dpkg takes the directory away if it is empty now, and Debian always has it.
+[ -d /usr/local/bin ] || install -d -m 0755 /usr/local/bin
+#DEBHELPER#

@@ -1,0 +1,1 @@
+{"schema":"apt.package_action.v1","columns":["action","package","progress_pct"],"rows":[["install","libwrap0",66.7],["install","socat",88.9]],"exit":0}

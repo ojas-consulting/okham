@@ -1,0 +1,18 @@
+okham (0.2.0) unstable; urgency=medium
+
+  * Everything has the name okham now: packages, commands, variables, users,
+    directories, units and the Python module. Before it was agentos.
+  * This breaks all that uses an old name, and there is no upgrade from the
+    packages agentos-*. Those systems stay as they are, on their last version
+    0.1.0. The new packages do not install beside them.
+
+ -- ojas-consulting <maintainers@okham.invalid>  Wed, 30 Dec 2026 03:10:00 +0000
+
+agentos (0.1.0) unstable; urgency=medium
+
+  * First packages.
+  * Records no longer lose the unit of `du -h` and `free -h`, take a trigger
+    of dpkg for an installation, or change the exit code of
+    `findmnt --verify`. `w` gives its own lines.
+
+ -- ojas-consulting <maintainers@okham.invalid>  Mon, 28 Dec 2026 08:30:00 +0000

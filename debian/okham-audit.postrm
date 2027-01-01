@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+# dpkg has taken the rules away by now, but the kernel still has them.
+if [ "$1" = purge ] && [ -d /run/systemd/system ] && command -v augenrules >/dev/null; then
+    augenrules --load >/dev/null 2>&1 || true
+fi
+#DEBHELPER#

@@ -1,0 +1,5 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One object of iproute2's JSON output",
+  "type": "object"
+}

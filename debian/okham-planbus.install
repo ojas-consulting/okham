@@ -1,0 +1,7 @@
+target/release/plan usr/local/bin
+target/release/planbusd usr/libexec/okham
+systemd/planbusd.service usr/lib/systemd/system
+crates/okham-planbus/apt.conf usr/share/okham/planbus
+etc/planbusd.conf etc/okham
+scripts/restart-planbusd usr/share/okham/planbus
+etc/needrestart/planbusd.service etc/needrestart/restart.d

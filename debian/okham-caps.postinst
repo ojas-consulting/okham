@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+# For the key of a person who answers what agents ask, see `cap-human key new`.
+if [ "$1" = configure ]; then
+    install -d -m 0700 -o root -g root /etc/okham/caps/human
+fi
+#DEBHELPER#

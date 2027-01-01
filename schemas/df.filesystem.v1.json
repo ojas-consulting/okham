@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The space of one mounted filesystem, in bytes",
+  "description": "A filesystem without space of its own, such as proc, has no use_pct.",
+  "type": "object",
+  "required": [
+    "source",
+    "target",
+    "fstype"
+  ],
+  "properties": {
+    "source": {
+      "type": "string"
+    },
+    "target": {
+      "type": "string"
+    },
+    "fstype": {
+      "type": "string"
+    },
+    "size_bytes": {
+      "type": "integer"
+    },
+    "used_bytes": {
+      "type": "integer"
+    },
+    "avail_bytes": {
+      "type": "integer"
+    },
+    "use_pct": {
+      "type": "integer"
+    }
+  },
+  "additionalProperties": false
+}

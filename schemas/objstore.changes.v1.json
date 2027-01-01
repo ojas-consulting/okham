@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "objstore.changes.v1",
+  "title": "What has changed since the last question",
+  "type": "object",
+  "required": ["ok", "schema", "events", "next_cursor"],
+  "additionalProperties": false,
+  "properties": {
+    "ok": { "const": true },
+    "schema": { "const": "objstore.changes.v1" },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["table", "what"],
+        "additionalProperties": false,
+        "properties": {
+          "table": { "enum": ["files", "packages"] },
+          "path": { "type": "string" },
+          "uri": { "type": "string" },
+          "what": { "enum": ["changed", "gone"] }
+        }
+      }
+    },
+    "next_cursor": { "type": "string" },
+    "more": { "const": true, "description": "There are more changes after next_cursor." },
+    "gaps": {
+      "description": "What the caller has to look at itself, because changes can be missing. Without path and table: everything.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["why"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string" },
+          "table": { "const": "packages" },
+          "why": { "type": "string" }
+        }
+      }
+    },
+    "unwatched": {
+      "description": "Paths about which nothing will ever be told.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "why"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string" },
+          "why": { "type": "string" }
+        }
+      }
+    }
+  }
+}

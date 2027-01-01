@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "What becomes of a command inside an agent task",
+  "type": "object",
+  "required": [
+    "schema",
+    "name",
+    "legacy_path",
+    "shim_path",
+    "semantic_status",
+    "replaced_by",
+    "aliases",
+    "agent_defaults",
+    "flags_suppressed",
+    "exit_code_compat",
+    "databus_schema",
+    "notes_for_agent"
+  ],
+  "properties": {
+    "schema": {
+      "const": "compat.entry.v1"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "legacy_path": {
+      "description": "The program itself.",
+      "type": "string",
+      "minLength": 2
+    },
+    "shim_path": {
+      "description": "null if there is no shim: then it is the program itself that runs.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "semantic_status": {
+      "description": "What an agent gets to see: the same, records instead of text, a trial first, or advice to use replaced_by. It holds only if there is a shim.",
+      "enum": [
+        "identical",
+        "structured_default",
+        "dry_run_default",
+        "renamed_alias"
+      ]
+    },
+    "replaced_by": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "aliases": {
+      "description": "Older names of it.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "agent_defaults": {
+      "description": "Options that the shim adds.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "flags_suppressed": {
+      "description": "Options that the shim takes away.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exit_code_compat": {
+      "description": "Whether the exit code is that of the program.",
+      "type": "boolean"
+    },
+    "databus_schema": {
+      "description": "The schema of most of its records.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "notes_for_agent": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

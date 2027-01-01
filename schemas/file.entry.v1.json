@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One file, as `ls -l`, `stat` or `find` describes it",
+  "description": "Which fields there are depends on the command: `find` gives only the path, `find -ls` the details. Times are whole seconds since 1970.",
+  "type": "object",
+  "required": [
+    "path"
+  ],
+  "properties": {
+    "path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "enum": [
+        "file",
+        "dir",
+        "symlink",
+        "fifo",
+        "socket",
+        "char",
+        "block",
+        "unknown"
+      ]
+    },
+    "size": {
+      "description": "Bytes. Devices have none.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "mode": {
+      "description": "The octal digits that `chmod` takes, as a number: 644 is rw-r--r--.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "uid": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "gid": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "owner": {
+      "type": "string"
+    },
+    "group": {
+      "type": "string"
+    },
+    "links": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "inode": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "device": {
+      "description": "Major and minor number of a device.",
+      "type": "string"
+    },
+    "atime": {
+      "type": "integer"
+    },
+    "mtime": {
+      "type": "integer"
+    },
+    "ctime": {
+      "type": "integer"
+    },
+    "target": {
+      "description": "Where a symlink leads.",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

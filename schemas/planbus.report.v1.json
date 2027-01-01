@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "What became of a plan",
+  "type": "object",
+  "required": [
+    "ok",
+    "schema",
+    "plan_id",
+    "state",
+    "summary"
+  ],
+  "properties": {
+    "ok": {
+      "type": "boolean"
+    },
+    "schema": {
+      "const": "planbus.report.v1"
+    },
+    "plan_id": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "step_id",
+          "state"
+        ],
+        "properties": {
+          "step_id": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "hint": {
+            "type": "string"
+          },
+          "rolled_back": {
+            "type": "boolean"
+          },
+          "warning": {
+            "type": "string"
+          },
+          "exit_code": {
+            "type": "integer"
+          },
+          "output": {
+            "type": "string"
+          },
+          "omitted_lines": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "more_output": {
+            "type": "string"
+          },
+          "checks_passed": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "checks_failed": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "check_lint": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "step_diffs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "step_id"
+        ],
+        "properties": {
+          "step_id": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "hint": {
+            "type": "string"
+          },
+          "warning": {
+            "type": "string"
+          },
+          "output": {
+            "type": "string"
+          },
+          "downloads": {
+            "type": "string"
+          },
+          "more_output": {
+            "type": "string"
+          },
+          "package_files": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "packages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "added": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "modified": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "removed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "handle": {
+            "description": "Every file that this step and those before it changed.",
+            "type": "string"
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "checks_not_tried": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "checks_failed": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "no_change": {
+      "type": "string"
+    },
+    "est_cost": {
+      "type": "object",
+      "required": [
+        "time_ms"
+      ],
+      "properties": {
+        "time_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "done_without_output": {
+      "type": "string"
+    },
+    "promoted": {
+      "type": "boolean"
+    },
+    "snapshot_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rolled_back_steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

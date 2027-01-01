@@ -1,0 +1,4 @@
+{"schema":"df.filesystem.v1","data":{"source":"/dev/sda1","target":"/","fstype":"ext4","size_bytes":42058584064,"used_bytes":13024980992,"avail_bytes":27273433088,"use_pct":33}}
+{"lines":["corrupted-unparseable-line"]}
+{"ok":false,"schema":"databus.error.v1","error":{"code":"DATABUS_PARSE_ERROR","category":"parse","message":"The output is not what was expected: some lines have another format.","exit_code":0,"retryable":false,"hint":"Nothing is missing: it is in the raw.lines.v1 records.","trace_id":0}}
+{"exit":0}

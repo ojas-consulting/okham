@@ -1,0 +1,15 @@
+#!/bin/sh
+set -e
+# The key of the tokens outlives a restart of capsd, see capsd.service.
+if [ "$1" = remove ] || [ "$1" = purge ]; then
+    rm -rf --one-file-system /run/okham/caps
+fi
+if [ "$1" = purge ]; then
+    # With the key of a person, if somebody made one.
+    rm -rf --one-file-system /var/lib/okham/caps /etc/okham/caps
+    rmdir --ignore-fail-on-non-empty /etc/okham 2>/dev/null || true
+    rmdir --ignore-fail-on-non-empty /var/lib/okham 2>/dev/null || true
+fi
+# dpkg takes the directory away if it is empty now, and Debian always has it.
+[ -d /usr/local/bin ] || install -d -m 0755 /usr/local/bin
+#DEBHELPER#

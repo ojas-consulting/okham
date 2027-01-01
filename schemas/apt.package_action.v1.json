@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One step of apt-get or dpkg",
+  "type": "object",
+  "required": [
+    "action",
+    "package"
+  ],
+  "properties": {
+    "action": {
+      "enum": [
+        "fetch",
+        "install",
+        "unpack",
+        "configure",
+        "remove",
+        "purge",
+        "trigger",
+        "conffile",
+        "error",
+        "progress"
+      ]
+    },
+    "package": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "progress_pct": {
+      "type": "number",
+      "minimum": 0
+    },
+    "message": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

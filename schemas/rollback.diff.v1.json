@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "What is different between two states of the system",
+  "type": "object",
+  "required": [
+    "schema",
+    "from",
+    "to",
+    "files"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rollback.diff.v1"
+    },
+    "from": {
+      "description": "The earlier snapshot.",
+      "type": "string"
+    },
+    "to": {
+      "description": "The later snapshot, or live.",
+      "type": "string"
+    },
+    "files": {
+      "description": "How many files, all of them.",
+      "type": "object",
+      "required": [
+        "added",
+        "modified",
+        "deleted"
+      ],
+      "properties": {
+        "added": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "modified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deleted": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "listening": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "list": {
+      "description": "Files that belong to none of the packages: + new, ~ changed, - gone.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "more": {
+      "description": "How many files list leaves out.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "package_data": {
+      "description": "How many files of dpkg and apt themselves changed with the packages.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "uncovered": {
+      "description": "Not compared: other file systems and volumes.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "handle": {
+      "description": "Every file, with change and path.",
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A process, as ps shows it",
+  "description": "`ps -e` gives the name, `ps ax` the state and the command line, `ps aux` and `ps -ef` everything.",
+  "type": "object",
+  "required": [
+    "pid",
+    "ppid",
+    "rss_bytes"
+  ],
+  "properties": {
+    "pid": {
+      "type": "integer"
+    },
+    "ppid": {
+      "type": "integer"
+    },
+    "user": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string",
+      "description": "As in ps: R runs, S sleeps, D waits for a disk, Z has ended."
+    },
+    "cpu_pct": {
+      "type": "number",
+      "description": "Average since it started."
+    },
+    "rss_bytes": {
+      "type": "integer",
+      "description": "Memory in use."
+    },
+    "elapsed_s": {
+      "type": "integer",
+      "description": "Seconds since it started."
+    },
+    "cpu_s": {
+      "type": "integer",
+      "description": "Seconds of processor time."
+    },
+    "name": {
+      "type": "string"
+    },
+    "command": {
+      "type": "string",
+      "description": "The command line. A name in brackets if there is none."
+    }
+  },
+  "additionalProperties": false
+}

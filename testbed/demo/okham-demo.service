@@ -1,0 +1,9 @@
+# Fails on purpose, so that there is something to find with `obj` and `databus`.
+[Unit]
+Description=Demo shop that cannot start
+
+[Service]
+ExecStart=/bin/sh -c 'echo "reading configuration"; cat /srv/okham-demo/shop.conf; exit 3'
+
+[Install]
+WantedBy=multi-user.target

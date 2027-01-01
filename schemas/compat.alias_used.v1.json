@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A command that has a better replacement was called for the first time in a task",
+  "type": "object",
+  "required": [
+    "old_name",
+    "replaced_by"
+  ],
+  "properties": {
+    "old_name": {
+      "type": "string"
+    },
+    "replaced_by": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

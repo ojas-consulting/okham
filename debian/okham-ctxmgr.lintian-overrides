@@ -1,0 +1,7 @@
+# README.md, layout policy: nothing of okham goes into /usr/bin. /usr/local/bin is the
+# other directory that every user has in PATH.
+okham-ctxmgr: dir-in-usr-local [usr/local/bin/]
+okham-ctxmgr: file-in-usr-local [usr/local/bin/*]
+okham-ctxmgr: file-in-unusual-dir [usr/local/bin/*]
+# Without objstored it looks itself whether a package has changed. It only reads.
+okham-ctxmgr: uses-dpkg-database-directly [usr/libexec/okham/ctxmgrd]

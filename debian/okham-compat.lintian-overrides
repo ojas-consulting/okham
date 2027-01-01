@@ -1,0 +1,5 @@
+# README.md, layout policy: nothing of okham goes into /usr/bin. The shims have the names of
+# Debian's commands, so they need a directory of their own that only agent tasks have in PATH.
+okham-compat: dir-in-usr-local [usr/local/*]
+okham-compat: file-in-usr-local [usr/local/*]
+okham-compat: file-in-unusual-dir [usr/local/*]

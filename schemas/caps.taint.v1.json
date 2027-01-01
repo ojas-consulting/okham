@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "How far some data can be trusted, and why",
+  "type": "object",
+  "required": [
+    "schema",
+    "taint",
+    "level",
+    "labels"
+  ],
+  "properties": {
+    "schema": {
+      "const": "caps.taint.v1"
+    },
+    "tag_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "url": {
+      "type": "string",
+      "minLength": 1
+    },
+    "taint": {
+      "enum": [
+        "trusted_system",
+        "user_human",
+        "agent_internal",
+        "external",
+        "restricted_secret"
+      ]
+    },
+    "level": {
+      "enum": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "levels": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "trusted_system",
+          "user_human",
+          "agent_internal",
+          "external",
+          "restricted_secret"
+        ]
+      }
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "secret",
+          "pii",
+          "untrusted_text"
+        ]
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "digest_sha256": {
+      "type": "string",
+      "minLength": 1
+    },
+    "derivation_chain": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

@@ -1,0 +1,7 @@
+target/release/okhamctl usr/local/bin
+share/agent-guide.md usr/share/okham
+share/agent-reference.md usr/share/okham
+systemd/okham.slice usr/lib/systemd/system
+sysusers.d/okham.conf usr/lib/sysusers.d
+tmpfiles.d/okham.conf usr/lib/tmpfiles.d
+etc/needrestart/okham.conf etc/needrestart/conf.d

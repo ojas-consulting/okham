@@ -1,0 +1,4 @@
+target/release/ctx usr/local/bin
+target/release/ctxmgrd usr/libexec/okham
+systemd/ctxmgrd.service usr/lib/systemd/system
+etc/ctxmgrd.conf etc/okham

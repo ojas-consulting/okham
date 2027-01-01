@@ -1,0 +1,65 @@
+# Agent-Native Debian — Rust workspace root manifest.
+#
+# Story scope: ST-CORE.1 — Initialize workspace scaffold and CI check target.
+# TRD: NFR-MNT-001, NFR-CMP-001
+#
+# ---------------------------------------------------------------------------
+# LAYOUT POLICY (read this before adding a member crate)
+# ---------------------------------------------------------------------------
+# This workspace builds userland crates only. It NEVER modifies, replaces,
+# diverts, symlinks over, or writes to anything under /bin or /usr/bin.
+# Debian's own binaries in /bin and /usr/bin stay untouched so that `apt`
+# and `dpkg` upgrades (and maintainer scripts) remain 100% clean.
+# There is no custom kernel, no kernel module, no custom kernel headers,
+# and no distro fork anywhere in this manifest.
+#
+# ---------------------------------------------------------------------------
+# MSRV / EDITION NOTE
+# ---------------------------------------------------------------------------
+# `edition` is pinned to 2021 and `rust-version` is pinned to 1.74, which is
+# the oldest stable rustc that understands `[workspace.lints]`. Stock Debian
+# stable ships `rustc`/`cargo` at or above that version from its own packages,
+# so a clean `cargo build` and `cargo test` exit 0 on a stock Debian stable
+# host with no nightly toolchain and no custom kernel headers.
+# ---------------------------------------------------------------------------
+
+[workspace]
+resolver = "2"
+
+# Members are listed explicitly so the layout is reviewable in one place.
+# Plane crates are added here by their owning stories; the list below is the
+# intended final shape and is kept commented until each crate exists.
+members = [
+    "crates/okham-core",
+    "crates/okham-databus",     # L2 output plane
+    "crates/okham-libdatabus",  # L2 the same for C programs
+    "crates/okham-objstore",    # L1 query plane
+    "crates/okham-planbus",     # L3 interaction plane
+    "crates/okham-rollback",    # L4 reliability plane
+    "crates/okham-ctxmgr",      # L5 memory plane
+    "crates/okham-caps",        # L6 security plane
+    "crates/okham-compat",      # L7 compatibility plane
+    "crates/okham-audit",       # L8 audit plane
+    "testbed/phase2-on-rollbackd", # the tests of okham-planbus with other clones (ST-RLB.15)
+]
+
+default-members = ["crates/okham-core", "crates/okham-databus", "crates/okham-libdatabus", "crates/okham-objstore", "crates/okham-caps", "crates/okham-planbus", "crates/okham-rollback", "crates/okham-ctxmgr", "crates/okham-compat", "crates/okham-audit"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.74"
+license = "Apache-2.0"
+publish = false
+
+# Shared workspace lints. Every member opts in with `[lints] workspace = true`.
+# These are pure source-level lints: they add no build-time dependency on
+# custom kernel headers and no dependency on anything in /bin or /usr/bin.
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"

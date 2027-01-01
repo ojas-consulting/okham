@@ -1,0 +1,36 @@
+okham-audit for Debian
+========================
+
+logrotate and the audit log
+---------------------------
+
+audit-ingestd begins a new file in /var/log/okham/audit by itself. Each file says how the one
+before it ended, so logrotate must not move or empty them. /etc/logrotate.d/okham-audit sees to
+that with a rule that never comes true.
+
+This has a side effect. logrotate takes only one rule for a file. If a rule of your own has a
+wildcard that also matches /var/log/okham/audit/audit.seg.*.jsonl, such as
+
+    /var/log/okham/*/*.jsonl { ... }
+
+then logrotate says "duplicate log entry" and leaves out that whole rule: none of the logs that it
+is about is rotated any more, also those that have nothing to do with the audit log. Other rules
+in the same file still work, and logrotate ends with exit code 1.
+
+To see if that is so:
+
+    logrotate --debug /etc/logrotate.conf 2>&1 | grep -A1 duplicate
+
+To repair it, name the directories you mean instead of a wildcard that covers "audit":
+
+    /var/log/okham/caps/*.jsonl { ... }
+
+"ignoreduplicates" in your rule does not help. Do not delete /etc/logrotate.d/okham-audit
+instead: your rule would then try to rotate the audit log. That fails as long as the files can only
+grow (lsattr shows an "a"). Where the file system has no such attribute it breaks the chain, and
+`audit verify` reports that.
+
+`logrotate --force` does not touch the audit log either. It says so and ends with exit code 1.
+
+How long the audit log is kept says "human_log_ttl_d" in /etc/okham/audit/redaction.json: 365
+days, if it says nothing else.

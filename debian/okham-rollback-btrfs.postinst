@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+#DEBHELPER#
+if [ "$1" = configure ] && [ -d /run/systemd/system ]; then
+    if systemctl -q is-active rollbackd.service; then
+        # planbusd looks for it when it starts.
+        if [ -z "$2" ] && [ -x /usr/share/okham/planbus/restart-planbusd ]; then
+            /usr/share/okham/planbus/restart-planbusd
+        fi
+    else
+        echo "There is no undo yet. See /usr/share/okham/rollback/volumes.md"
+        /usr/libexec/okham/rollbackd --check || true
+    fi
+fi

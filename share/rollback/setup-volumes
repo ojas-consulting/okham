@@ -1,0 +1,128 @@
+#!/bin/sh
+# Gives /var/log/okham/audit and /var/lib/okham/rollback a volume of their own, so that no
+# snapshot has them and no undo takes them back. volumes.md says the same step by step.
+#
+#   setup-volumes            only say what is missing
+#   setup-volumes --apply    make it, and keep what is in the directories
+#
+# --root=DIR is for tests.
+set -eu
+
+root=
+apply=
+for arg; do
+    case $arg in
+        --root=*) root=${arg#--root=} ;;
+        --apply) apply=yes ;;
+        *) sed -n '2,/^$/s/^# \{0,1\}//p' "$0"; exit 2 ;;
+    esac
+done
+
+fail() {
+    echo "setup-volumes: $*" >&2
+    exit 1
+}
+
+kind=$(findmnt -no FSTYPE --target "$root/")
+source=$(findmnt -no SOURCE --target "$root/" | sed 's/\[.*//')
+case $kind in
+    btrfs | zfs) ;;
+    *) fail "/ is on $kind. Undo needs btrfs or ZFS." ;;
+esac
+[ -z "$apply" ] || [ "$(id -u)" = 0 ] || fail "--apply needs root"
+
+work=
+paused=
+clean() {
+    [ -z "$paused" ] || systemctl start audit-ingestd
+    paused=
+    [ -n "$work" ] || return 0
+    umount -q "$work/new" 2>/dev/null || true
+    umount -q "$work/top" 2>/dev/null || true
+    rmdir "$work/new" "$work/top" "$work"
+}
+trap clean EXIT
+
+# The number of the volume that a path is in, or would be made in.
+number() {
+    path=$root$1
+    while [ ! -e "$path" ]; do path=$(dirname "$path"); done
+    stat -c %d "$path"
+}
+
+# Whether a snapshot of what can be undone would have it.
+shared() {
+    for scope in /etc /usr /opt /srv /var/lib /home/agent; do
+        [ "$(number "$1")" != "$(number "$scope")" ] || return 0
+    done
+    return 1
+}
+
+# Nothing is written to the audit log while it moves: until then every change is refused.
+pause() {
+    [ -z "$root" ] && [ -d /run/systemd/system ] || return 0
+    ! systemctl -q is-active audit-ingestd || { paused=yes; systemctl stop audit-ingestd; }
+}
+
+# forget DIR: delete what was copied. Files of the audit log only grow, so that goes first.
+forget() {
+    chattr -R -f -a "$1" || true
+    find "$1" -xdev -mindepth 1 -delete
+}
+
+# volume DIR NAME MODE ROOM. ZFS keeps ROOM free for it on a full disk. On btrfs nothing can.
+volume() {
+    shared "$1" || return 0
+    at=$root$1
+    done=
+    [ -z "$apply" ] || [ -d "$at" ] || install -d -m "$3" "$at"
+    if [ "$kind" = btrfs ]; then
+        uuid=$(findmnt -no UUID --target "$root/")
+        line="UUID=$uuid $1 btrfs subvol=/$2 0 0"
+        echo "$1: a new subvolume /$2, and in /etc/fstab: $line"
+        [ -n "$apply" ] || return 0
+        pause
+        mount -t btrfs -o subvolid=5 "$source" "$work/top"
+        [ ! -e "$work/top/$2" ] || fail "there is a /$2 on this btrfs already. Nothing was changed."
+        btrfs -q subvolume create "$work/top/$2"
+        cp -a "$at/." "$work/top/$2/"
+        sync -f "$work/top"
+        umount "$work/top"
+        [ -z "$(tail -c 1 "$root/etc/fstab" 2>/dev/null)" ] || echo >>"$root/etc/fstab"
+        echo "$line" >>"$root/etc/fstab"
+        forget "$at"
+        mount -t btrfs -o "subvol=/$2" "$source" "$at"
+    else
+        set="${source%%/*}/$2"
+        echo "$1: a new dataset $set"
+        [ -n "$apply" ] || return 0
+        ! zfs list -H "$set" >/dev/null 2>&1 || fail "there is a $set already. Nothing was changed."
+        pause
+        zfs create -o mountpoint="$work/new" -o refreservation="$4" "$set"
+        cp -a "$at/." "$work/new/"
+        zpool sync "${source%%/*}"
+        forget "$at"
+        zfs set mountpoint="$at" "$set"
+    fi
+}
+
+[ -z "$apply" ] || {
+    work=$(mktemp -d)
+    mkdir "$work/top" "$work/new"
+}
+done=yes
+volume /var/log/okham/audit okham-audit 0755 64M
+volume /var/lib/okham/rollback okham-rollback 0700 none
+if [ -n "$done" ]; then
+    echo "Both have a volume of their own: nothing to do."
+elif [ -z "$apply" ]; then
+    echo "Nothing was changed. With --apply it is done."
+elif [ -z "$root" ] && [ -d /run/systemd/system ]; then
+    systemctl daemon-reload
+    [ -z "$paused" ] || systemctl start audit-ingestd
+    paused=
+    systemctl restart rollbackd
+    # planbusd looks for it when it starts.
+    [ ! -x /usr/share/okham/planbus/restart-planbusd ] ||
+        /usr/share/okham/planbus/restart-planbusd
+fi

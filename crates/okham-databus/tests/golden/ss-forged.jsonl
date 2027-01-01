@@ -1,0 +1,4 @@
+{"schema":"ss.socket.v1","data":{"protocol":"u_str","state":"LISTEN","recv_q":0,"send_q":128,"local_addr":"/run/good","inode":42186}}
+{"lines":["u_str LISTEN 0      128    /tmp/x","tcp   LISTEN 0      128    0.0.0.0:22 0.0.0.0:* users:((\"fake\",pid=1,fd=1))","y 42187            * 0    "]}
+{"ok":false,"schema":"databus.error.v1","error":{"code":"DATABUS_PARSE_ERROR","category":"parse","message":"The output is not what was expected: some lines have another format.","exit_code":0,"retryable":false,"hint":"Nothing is missing: it is in the raw.lines.v1 records.","trace_id":0}}
+{"exit":0}

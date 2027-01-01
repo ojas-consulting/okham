@@ -1,0 +1,14 @@
+# Where the name agentos stays, for scripts/rename-to-okham.py and its test (ADR-103).
+# A regular expression for the whole path, a space, and one for a part of the line.
+
+# These are about the rename itself.
+RENAME\.md .
+scripts/rename-to-okham\.py .
+scripts/old-name-allowed\.txt .
+DESIGN\.md ADR-103
+# What was released under the old name.
+debian/changelog .
+README\.md agentos-\*
+# The packages do not install beside the older ones.
+debian/no-agentos-here\.sh .
+debian/rules no-agentos-here|the older agentos

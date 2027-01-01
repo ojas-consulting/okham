@@ -1,0 +1,18 @@
+# What the kernel reports about agent tasks (ST-AUD.6), for `augenrules --load`. It goes to
+# auditd and to audit-bridge, which writes it into the audit log of okham.
+#
+# The kernel cannot look at the slice of a process here. But systemd runs every task as a user of
+# its own from this range (`DynamicUser=`, 61184 to 65519), and a task cannot become another
+# user. Nobody else is looked at, only other services with such a user, and audit-bridge leaves
+# these out. Tasks have no 32-bit system calls.
+
+# Every program that starts. What was not found (a search in PATH) is not reported.
+-a always,exit -F arch=b64 -S execve,execveat -F uid>=61184 -F uid<=65519 -F exit!=-ENOENT -k okham-exec
+
+# Every connection to an address. Sockets in the file system are not reported.
+-a always,exit -F arch=b64 -S connect -F uid>=61184 -F uid<=65519 -F saddr_fam=2 -k okham-connect
+-a always,exit -F arch=b64 -S connect -F uid>=61184 -F uid<=65519 -F saddr_fam=10 -k okham-connect
+
+# What only the administrator needs. The filter of the sandbox refuses this before it gets here,
+# so a report means that the filter is not in place.
+-a always,exit -F arch=b64 -S mount,umount2,pivot_root,setns,unshare,ptrace,bpf,init_module,finit_module,delete_module,kexec_load,reboot,swapon,swapoff,perf_event_open -F uid>=61184 -F uid<=65519 -k okham-privileged

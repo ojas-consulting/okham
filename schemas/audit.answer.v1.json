@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "What `audit` has done, when it does not show records",
+  "type": "object",
+  "required": [
+    "ok",
+    "schema"
+  ],
+  "properties": {
+    "ok": {
+      "const": true
+    },
+    "schema": {
+      "const": "audit.answer.v1"
+    },
+    "record": {
+      "description": "As it is in the log: audit.record.v1.",
+      "type": "object"
+    },
+    "links": {
+      "description": "What the record speaks of, and the command that shows it.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "what",
+          "id",
+          "command"
+        ],
+        "properties": {
+          "what": {
+            "enum": [
+              "output",
+              "changes",
+              "snapshot",
+              "grant"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "command": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "report": {
+      "description": "The file that was written.",
+      "type": "string",
+      "minLength": 1
+    },
+    "proof": {
+      "description": "The file with what proves the report.",
+      "type": "string",
+      "minLength": 1
+    },
+    "records": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "log": {
+      "description": "What the check of the log said.",
+      "enum": [
+        "VERIFIED",
+        "FAILED"
+      ]
+    },
+    "redacted": {
+      "description": "What is left of a sample."
+    },
+    "redactions_applied": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "rule_id"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "rule_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

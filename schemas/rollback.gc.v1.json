@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Which snapshots were removed, or would be",
+  "type": "object",
+  "required": [
+    "schema",
+    "pool_free_pct"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rollback.gc.v1"
+    },
+    "deleted_ids": {
+      "description": "In the order in which they went.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "bytes_reclaimed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "would_delete": {
+      "description": "The same of a dry run, which removes nothing.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "bytes_estimated": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pool_free_pct": {
+      "description": "How much is free afterwards.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "left": {
+      "description": "What could not be removed, and why. The next run tries it again.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,23 @@
+[package]
+name = "okham-planbus"
+description = "Interaction plane: whole plans in one call (ST-PLN)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+# SQLite is Debian's own, as in okham-objstore (DESIGN.md ADR-10).
+[target.'cfg(target_os = "linux")'.dependencies]
+okham-caps = { path = "../okham-caps" }
+okham-core = { path = "../okham-core" }
+okham-databus = { path = "../okham-databus" }
+rustix = { version = "1.1", default-features = false, features = ["std", "fs", "mount", "process", "thread"] }
+rusqlite = { version = "0.31", default-features = false }
+
+# To see that the real store takes what is recorded.
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+okham-objstore = { path = "../okham-objstore" }
+
+[lints]
+workspace = true

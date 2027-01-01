@@ -1,0 +1,23 @@
+# Shared cross-plane foundations crate (ST-CORE.1 scaffold).
+#
+# LAYOUT POLICY: this crate is userland only. It never touches /bin or
+# /usr/bin, and it never requires custom kernel headers to build.
+
+[package]
+name = "okham-core"
+description = "Shared cross-plane foundations for Agent-Native Debian (ST-CORE)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+# One dependency, on purpose (DESIGN.md ADR-09). Peer credentials, pidfds and
+# CLOCK_MONOTONIC need system calls that std does not offer, and rustix wraps them
+# without any `unsafe` in this workspace. Adding another crate needs its own ADR;
+# tests/st_core_1.rs enforces that.
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { version = "1.1", default-features = false, features = ["std", "event", "net", "process", "time"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,1 @@
+{"schema":"apt.package_action.v1","data":{"action":"error","package":"broken","progress_pct":50.0,"message":"installed broken package post-installation script subprocess returned error exit status 1"},"exit":0}

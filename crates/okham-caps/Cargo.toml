@@ -1,0 +1,32 @@
+[package]
+name = "okham-caps"
+description = "Security plane: what an agent task may do (ST-CAP)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+okham-compat = { path = "../okham-compat" }
+okham-core = { path = "../okham-core" }
+okham-databus = { path = "../okham-databus" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Already in the tree through okham-core (ADR-09). `fs` is for `flock`, and
+# `termios` for a passphrase that is not shown.
+rustix = { version = "1.1", default-features = false, features = ["std", "fs", "process", "termios"] }
+# Signs and checks the tokens (ADR-16). No defaults: keys come from /dev/urandom, not `rand`.
+ed25519-dalek = { version = "2.1", default-features = false, features = ["std", "zeroize"] }
+# Digests of files with a trust tag. It is in the tree through ed25519-dalek already.
+sha2 = { version = "0.10", default-features = false, features = ["std"] }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+# The daemons that ask `capsd`. Only tests need them, so this is no circle.
+okham-ctxmgr = { path = "../okham-ctxmgr" }
+okham-objstore = { path = "../okham-objstore" }
+okham-planbus = { path = "../okham-planbus" }
+okham-rollback = { path = "../okham-rollback" }
+
+[lints]
+workspace = true

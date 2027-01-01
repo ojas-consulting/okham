@@ -1,0 +1,3 @@
+{
+  "_comment": "Stories whose Rust story test exists but is known not to pass yet. Each entry is reported as XFAIL with this reason; once the story passes, strict mode turns it into a failure so the entry gets removed. Keep reasons specific."
+}

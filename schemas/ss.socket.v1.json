@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A socket, as ss shows it",
+  "description": "A port that is not there is any port. Sockets of the unix family have inodes instead of ports.",
+  "type": "object",
+  "required": [
+    "recv_q",
+    "send_q"
+  ],
+  "properties": {
+    "protocol": {
+      "type": "string",
+      "description": "tcp, udp, u_str and so on."
+    },
+    "state": {
+      "type": "string"
+    },
+    "recv_q": {
+      "type": "integer"
+    },
+    "send_q": {
+      "type": "integer",
+      "description": "For a listening socket: how many connections may wait."
+    },
+    "local_addr": {
+      "type": "string",
+      "description": "An address, or the name of a unix socket."
+    },
+    "local_port": {
+      "type": "integer"
+    },
+    "peer_addr": {
+      "type": "string"
+    },
+    "peer_port": {
+      "type": "integer"
+    },
+    "inode": {
+      "type": "integer"
+    },
+    "peer_inode": {
+      "type": "integer"
+    },
+    "processes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "pid",
+          "fd"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "pid": {
+            "type": "integer"
+          },
+          "fd": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      },
+      "description": "Who has it open, if asked for with -p."
+    }
+  },
+  "additionalProperties": false
+}

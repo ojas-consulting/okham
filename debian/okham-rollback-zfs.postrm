@@ -1,0 +1,48 @@
+#!/bin/sh
+set -e
+state=/var/lib/okham/rollback
+if [ "$1" = remove ] && [ -d /run/systemd/system ]; then
+    # It ran early in the boot, and systemd would remember it.
+    deb-systemd-invoke stop rollbackd-recover.service >/dev/null 2>&1 || true
+    # Snapshots and copies are mounted there.
+    findmnt -rno TARGET | grep '^/run/okham/pool' | sort -r |
+        while read -r at; do umount "$at" || true; done
+    find /run/okham/pool -xdev -depth -type d -empty -delete 2>/dev/null || true
+    # planbusd would go on asking for it.
+    [ ! -x /usr/share/okham/planbus/restart-planbusd ] ||
+        /usr/share/okham/planbus/restart-planbusd
+fi
+
+remove_states() {
+    [ "$(findmnt -no FSTYPE /)" = zfs ] && command -v zfs >/dev/null || return 0
+    pool=$(findmnt -no SOURCE / | sed 's|/.*||')
+    ! zfs list -H "$pool/okham" >/dev/null 2>&1 || zfs destroy -r "$pool/okham" || true
+    zfs list -H -r -t snapshot -o name "$pool" | grep -E '@snap-[0-9A-Z]{26}$' |
+        while read -r snapshot; do zfs destroy "$snapshot" || true; done
+    # What setup-volumes made.
+    if [ "$(zfs get -H -o value mountpoint "$pool/okham-rollback" 2>/dev/null)" = $state ]; then
+        zfs destroy "$pool/okham-rollback" || true
+    fi
+    ! zfs list -H -r -t snapshot -o name "$pool" | grep -qE '@snap-[0-9A-Z]{26}$'
+}
+
+if [ "$1" = purge ]; then
+    # If the other package has replaced this one, the states and also the units are its own now,
+    # and what debhelper adds below would keep them from starting at boot.
+    if dpkg-query -W -f '${db:Status-Status}\n' okham-rollback-btrfs 2>/dev/null |
+        grep -qx installed; then
+        exit 0
+    fi
+    # All states and copies. The audit log in /var/log/okham stays.
+    remove_states || cat >&2 <<END
+Some states of okham-rollback are still there, because a program uses a copy in
+/run/okham/pool. After its end, or a reboot, this removes them:
+zfs destroy -r $pool/okham, and zfs destroy for each that this names:
+zfs list -H -t snapshot -o name | grep @snap-
+END
+    find $state -xdev -mindepth 1 -delete 2>/dev/null || true
+    rmdir --ignore-fail-on-non-empty $state /var/lib/okham 2>/dev/null || true
+fi
+# dpkg takes the directory away if it is empty now, and Debian always has it.
+[ -d /usr/local/bin ] || install -d -m 0755 /usr/local/bin
+#DEBHELPER#

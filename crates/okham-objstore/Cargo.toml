@@ -1,0 +1,27 @@
+[package]
+name = "okham-objstore"
+description = "Query plane: read-only SQL over the running system (ST-OBJ)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+# Uses Debian's own libsqlite3 (DESIGN.md ADR-10).
+[target.'cfg(target_os = "linux")'.dependencies]
+okham-caps = { path = "../okham-caps" }
+okham-core = { path = "../okham-core" }
+okham-databus = { path = "../okham-databus" }
+rusqlite = { version = "0.31", default-features = false, features = ["collation", "functions", "hooks", "limits", "vtab"] }
+rustix = { version = "1.1", default-features = false, features = ["std", "fs", "net", "param", "process"] }
+
+# As in the workspace, but `deny` instead of `forbid` for unsafe code: SQLite's
+# virtual tables need `unsafe impl` twice, both in src/vtab.rs.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"

@@ -1,0 +1,18 @@
+#!/bin/sh
+# Restarts planbusd when no plan runs, at once or later (DESIGN.md ADR-52). The package runs
+# this after an upgrade, and needrestart after one of a library.
+set -e
+# planbusd has this file while a plan runs or waits.
+busy=/run/okham/planbus/busy
+[ -d /run/systemd/system ] || exit 0
+if [ ! -e "$busy" ]; then
+    deb-systemd-invoke try-restart planbusd.service >/dev/null || true
+else
+    echo "planbusd restarts as soon as no plan runs."
+    # Whoever waits for the plan gets a second to read the answer. If the unit is there
+    # already, one restart is enough.
+    systemd-run --quiet --collect --unit=okhamplan-restart \
+        --description="restart planbusd when no plan runs" /bin/sh -c \
+        "until [ ! -e $busy ] && sleep 1 && [ ! -e $busy ]; do sleep 1; done
+        exec systemctl try-restart planbusd.service" 2>/dev/null || true
+fi

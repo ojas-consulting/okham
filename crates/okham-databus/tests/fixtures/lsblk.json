@@ -1,0 +1,28 @@
+{
+   "blockdevices": [
+      {
+         "name": "vda",
+         "maj:min": "254:0",
+         "rm": false,
+         "size": "256G",
+         "ro": false,
+         "type": "disk",
+         "mountpoints": [
+            null
+         ],
+         "children": [
+            {
+               "name": "vda1",
+               "maj:min": "254:1",
+               "rm": false,
+               "size": "255G",
+               "ro": false,
+               "type": "part",
+               "mountpoints": [
+                  "/"
+               ]
+            }
+         ]
+      }
+   ]
+}

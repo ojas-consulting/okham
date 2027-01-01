@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A state of the system that was kept",
+  "description": "rollbackd gives every field. `rb` leaves out what is null and what few need, unless OKHAM_OUTPUT=full.",
+  "type": "object",
+  "required": [
+    "snapshot_id",
+    "kind",
+    "check_outcome",
+    "pinned",
+    "created_at"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rollback.snapshot.v1"
+    },
+    "snapshot_id": {
+      "type": "string"
+    },
+    "parent_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "backend": {
+      "enum": [
+        "btrfs",
+        "zfs",
+        "overlayfs"
+      ]
+    },
+    "degraded": {
+      "type": "boolean"
+    },
+    "task_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "plan_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "step_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "pre_step",
+        "post_step",
+        "manual",
+        "pre_promote"
+      ]
+    },
+    "scopes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "backend_ref": {
+      "type": "string"
+    },
+    "nix_generation": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "dpkg_digest_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "check_outcome": {
+      "enum": [
+        "pending",
+        "passed",
+        "failed",
+        "discarded",
+        "promoted"
+      ]
+    },
+    "pinned": {
+      "type": "boolean"
+    },
+    "exclusive_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "shared_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "label": {
+      "description": "What somebody called it.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

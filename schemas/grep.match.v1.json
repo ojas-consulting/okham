@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A line that grep found",
+  "type": "object",
+  "required": [
+    "line_no",
+    "match"
+  ],
+  "properties": {
+    "path": {
+      "type": "string",
+      "description": "Not there when a single file was searched."
+    },
+    "line_no": {
+      "type": "integer"
+    },
+    "match": {
+      "type": "string",
+      "description": "The line, or with -o the part that matched."
+    },
+    "context": {
+      "type": "boolean",
+      "description": "A line next to a match."
+    }
+  },
+  "additionalProperties": false
+}

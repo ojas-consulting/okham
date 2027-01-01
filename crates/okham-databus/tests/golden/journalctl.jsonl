@@ -1,0 +1,1 @@
+{"schema":"journal.entry.v1","columns":["ts","unit","ident","pid","priority","message"],"rows":[["2026-12-23T13:36:37.123456Z","nginx.service","systemd",71,4,"nginx.service: Failed with result 'exit-code'."],["2026-12-23T13:36:37.200000Z","nginx.service","nginx",72,6,"café"],["2026-12-23T13:36:37.300000Z",null,null,null,null,""]],"exit":0}

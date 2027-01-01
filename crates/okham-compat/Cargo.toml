@@ -1,0 +1,15 @@
+[package]
+name = "okham-compat"
+description = "Compatibility plane: familiar command names inside agent tasks (ST-CMP)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+okham-core = { path = "../okham-core" }
+okham-databus = { path = "../okham-databus" }
+
+[lints]
+workspace = true

@@ -1,0 +1,2 @@
+src/okham/*.py usr/lib/python3/dist-packages/okham
+src/okham/caps/*.py usr/lib/python3/dist-packages/okham/caps

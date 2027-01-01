@@ -1,0 +1,48 @@
+# ST-CORE.8: privileged daemon. Runs as root, because it has systemd start the steps of a
+# plan as the user who submitted it. Whoever may do that is root, whatever its name
+# (DESIGN.md ADR-25). It has no capability, and opens nothing that a plan names.
+[Unit]
+Description=okham interaction plane (planbusd)
+# With okham-rollback plans can be undone. Without an answer from capsd no step runs.
+After=rollbackd.service capsd.service
+
+[Service]
+Type=notify
+# Root can submit plans. --allow-user=NAME in this file lets others do so, too.
+EnvironmentFile=-/etc/okham/planbusd.conf
+ExecStart=/usr/libexec/okham/planbusd --socket=/run/okham/planbus/planbus.sock --audit-log=/var/log/okham/planbus/audit.jsonl --rollback=/run/okham/rollback/rollback.sock --caps=/run/okham/caps/caps.sock $PLANBUSD_OPTIONS
+Restart=on-failure
+RestartSec=1
+WatchdogSec=30
+RuntimeDirectory=okham/planbus
+StateDirectory=okham/planbus
+StateDirectoryMode=0700
+LogsDirectory=okham/planbus
+LogsDirectoryMode=0700
+
+# Steps and checks are units of their own, so none of this applies to them.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectControlGroups=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

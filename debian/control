@@ -1,0 +1,136 @@
+Source: okham
+Section: admin
+Priority: optional
+Maintainer: ojas-consulting <maintainers@okham.invalid>
+Build-Depends: debhelper-compat (= 13), cargo, rustc (>= 1.74), libsqlite3-dev, pkgconf
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: okham-common
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: Agent-Native Debian: what every plane needs
+ The users of the daemons, the directory for their sockets, the slice for agent
+ tasks, and okhamctl, which asks every daemon if it is well.
+ .
+ /usr/share/okham/agent-guide.md is a few lines for the instructions of
+ an agent, and agent-reference.md has every table. Agents get neither by
+ themselves.
+
+Package: okham-objstore
+Architecture: any
+Depends: okham-common (= ${binary:Version}), ${misc:Depends}, ${shlibs:Depends}
+Recommends: okham-caps
+Description: Agent-Native Debian: ask the running system in SQL
+ The obj command and its daemon objstored. Files, processes, packages, systemd
+ units and the journal are read as they are at that moment. Nothing is changed.
+ .
+ Without okham-caps agent tasks get no answer. People who are root still do.
+
+Package: okham-databus
+Architecture: any
+Depends: okham-common (= ${binary:Version}), ${misc:Depends}, ${shlibs:Depends}
+Recommends: okham-objstore, jc
+Description: Agent-Native Debian: records instead of terminal output
+ The databus command runs another command without a terminal and prints JSON
+ records. Output that is too long goes to okham-objstore, if that is there.
+ .
+ C programs can print the same records with libdatabus and databus.h.
+
+Package: okham-caps
+Architecture: any
+Depends: okham-common (= ${binary:Version}), apparmor, systemd, ${misc:Depends}, ${shlibs:Depends}
+Description: Agent-Native Debian: what an agent task may do
+ The cap command runs a task in a sandbox. Its daemon capsd gives every task a
+ signed token, and tells other daemons if a token is good.
+
+Package: okham-planbus
+Architecture: any
+Depends: okham-common (= ${binary:Version}), okham-caps (= ${binary:Version}), systemd, ${misc:Depends}, ${shlibs:Depends}
+Recommends: okham-objstore
+Description: Agent-Native Debian: several commands in one call
+ The plan command hands a plan to its daemon planbusd: commands with limits and
+ checks. One report says what ran, what failed and why. systemd runs each step
+ as the user who submitted the plan. There is no undo yet.
+
+Package: okham-audit
+Architecture: any
+Depends: okham-common (= ${binary:Version}), systemd, ${misc:Depends}, ${shlibs:Depends}
+Recommends: auditd
+Description: Agent-Native Debian: a log of what agents did
+ audit-ingestd writes what the okham daemons report to files that only grow.
+ Secrets are taken out first, and every record is signed and has the hash of the
+ one before it, so a change shows. Nothing is changed that cannot be written
+ down.
+ .
+ audit-queryd reads it for those who may, and can change nothing. It checks the
+ log and makes reports with what proves them.
+ .
+ audit-bridge adds what the kernel reports about agent tasks: the programs that
+ start, the connections, and what was refused. auditd loads the rules for that.
+ Nobody else on the machine is looked at.
+
+Package: okham-ctxmgr
+Architecture: any
+Depends: okham-common (= ${binary:Version}), systemd, ${misc:Depends}, ${shlibs:Depends}
+Recommends: okham-caps, okham-objstore
+Description: Agent-Native Debian: a memory for agents
+ The ctx command keeps short notes with the daemon ctxmgrd, and gives back those
+ that matter for a step in as many tokens as there is room for. A note is
+ outdated as soon as the file, package or unit that it is about changes. Text
+ from outside stays marked as such.
+
+Package: okham-compat
+Architecture: any
+Depends: okham-common (= ${binary:Version}), iproute2, procps, systemd, ${misc:Depends}, ${shlibs:Depends}
+Recommends: okham-caps, okham-objstore
+Description: Agent-Native Debian: familiar commands that answer with records
+ Inside an agent task ls, ps, systemctl and others print JSON records for the
+ agent, and their own text in pipelines and scripts. The compat command shows
+ what is different.
+ .
+ Nothing in /usr/bin changes, and people who log in get Debian as it is.
+
+Package: okham-rollback-btrfs
+Architecture: any
+Depends: okham-common (= ${binary:Version}), btrfs-progs, iproute2, systemd, ${misc:Depends}, ${shlibs:Depends}
+Recommends: okham-planbus, nftables
+Provides: okham-rollback-backend
+Conflicts: okham-rollback-backend
+Replaces: okham-rollback-backend
+Description: Agent-Native Debian: undo on btrfs
+ The daemon rollbackd keeps the state of the system before each step of a plan,
+ and takes back what a step changed if it fails. The rb command shows these
+ states, goes back to one, and makes copies of the system to try something in.
+ .
+ This is for systems with / on btrfs. For ZFS there is okham-rollback-zfs.
+ /usr/share/okham/rollback/volumes.md says what it needs.
+
+Package: okham-rollback-zfs
+Section: contrib/admin
+Architecture: any
+Depends: okham-common (= ${binary:Version}), zfsutils-linux, iproute2, systemd, ${misc:Depends}, ${shlibs:Depends}
+Recommends: okham-planbus, nftables
+Provides: okham-rollback-backend
+Conflicts: okham-rollback-backend
+Replaces: okham-rollback-backend
+Description: Agent-Native Debian: undo on ZFS
+ The daemon rollbackd keeps the state of the system before each step of a plan,
+ and takes back what a step changed if it fails. The rb command shows these
+ states, goes back to one, and makes copies of the system to try something in.
+ .
+ This is for systems with / on ZFS. For btrfs there is okham-rollback-btrfs.
+ /usr/share/okham/rollback/volumes.md says what it needs.
+
+Package: python3-okham
+Section: python
+Architecture: all
+Depends: python3:any, ${misc:Depends}
+Recommends: okham-caps, okham-objstore, okham-planbus, okham-ctxmgr
+Description: Agent-Native Debian: from Python
+ The package okham asks the running system in SQL (okham.obj), makes
+ changes that are checked (okham.plan), finds notes from earlier work
+ (okham.ctx) and knows which files came from outside (okham.caps). It
+ talks to the daemons itself. Only for the tags of files it starts cap.
+ .
+ It needs nothing but Python, and the daemon for what it is asked.

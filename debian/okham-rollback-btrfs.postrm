@@ -1,0 +1,58 @@
+#!/bin/sh
+set -e
+state=/var/lib/okham/rollback
+if [ "$1" = remove ] && [ -d /run/systemd/system ]; then
+    # It ran early in the boot, and systemd would remember it.
+    deb-systemd-invoke stop rollbackd-recover.service >/dev/null 2>&1 || true
+    # Snapshots and copies are mounted there.
+    findmnt -rno TARGET | grep '^/run/okham/pool' | sort -r |
+        while read -r at; do umount "$at" || true; done
+    find /run/okham/pool -xdev -depth -type d -empty -delete 2>/dev/null || true
+    # planbusd would go on asking for it.
+    [ ! -x /usr/share/okham/planbus/restart-planbusd ] ||
+        /usr/share/okham/planbus/restart-planbusd
+fi
+
+remove_states() {
+    [ "$(findmnt -no FSTYPE /)" = btrfs ] && command -v btrfs >/dev/null || return 0
+    disk=$(findmnt -no SOURCE / | sed 's/\[.*//')
+    own=$(findmnt -no FSROOT --mountpoint $state || true)
+    top=$(mktemp -d)
+    mount -t btrfs -o subvolid=5 "$disk" "$top" || return 1
+    for volume in "$top"/@okham/snaps/snap-*/* "$top"/@okham/clones/clone-*/* \
+        "$top/@okham/reserve"; do
+        [ ! -d "$volume" ] || btrfs -q subvolume delete "$volume" || true
+    done
+    find "$top/@okham" -xdev -depth -type d -empty -delete 2>/dev/null || true
+    # What setup-volumes made.
+    if [ "$own" = /okham-rollback ] && umount $state; then
+        btrfs -q subvolume delete "$top/okham-rollback" || true
+        sed -i "\\|^[^#]* $state btrfs subvol=/okham-rollback |d" /etc/fstab
+        [ ! -d /run/systemd/system ] || systemctl daemon-reload || true
+    fi
+    left=0
+    [ ! -e "$top/@okham" ] || left=1
+    umount "$top" && rmdir "$top"
+    return $left
+}
+
+if [ "$1" = purge ]; then
+    # If the other package has replaced this one, the states and also the units are its own now,
+    # and what debhelper adds below would keep them from starting at boot.
+    if dpkg-query -W -f '${db:Status-Status}\n' okham-rollback-zfs 2>/dev/null |
+        grep -qx installed; then
+        exit 0
+    fi
+    # All states and copies. The audit log in /var/log/okham stays.
+    remove_states || cat >&2 <<END
+Some states of okham-rollback are still there, because a program uses a copy in
+/run/okham/pool. After its end, or a reboot, this removes them:
+btrfs subvolume delete for all of these in @okham on the disk (mount it with -o subvolid=5):
+btrfs subvolume list / | grep @okham/
+END
+    find $state -xdev -mindepth 1 -delete 2>/dev/null || true
+    rmdir --ignore-fail-on-non-empty $state /var/lib/okham 2>/dev/null || true
+fi
+# dpkg takes the directory away if it is empty now, and Debian always has it.
+[ -d /usr/local/bin ] || install -d -m 0755 /usr/local/bin
+#DEBHELPER#

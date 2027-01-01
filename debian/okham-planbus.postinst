@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+# After an upgrade the old planbusd still runs. A plan may be what runs this script, and it
+# would not survive a restart.
+if [ "$1" = configure ] && [ -n "$2" ] && [ -d /run/systemd/system ]; then
+    systemctl daemon-reload || true
+    /usr/share/okham/planbus/restart-planbusd
+fi
+#DEBHELPER#

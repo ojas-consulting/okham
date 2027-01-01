@@ -1,0 +1,23 @@
+# Finishes an undo that a power cut or a crash has interrupted (ST-RLB.15). Until then the
+# files are half of the one state and half of the other, so nothing else may start before.
+# Without such an undo it ends at once.
+[Unit]
+Description=Finish an interrupted undo of okham
+DefaultDependencies=no
+RequiresMountsFor=/var/lib/okham/rollback /var/log/okham
+After=local-fs.target systemd-remount-fs.service
+Before=sysinit.target systemd-tmpfiles-setup.service systemd-sysctl.service shutdown.target
+Conflicts=shutdown.target
+ConditionPathExists=/var/lib/okham/rollback/meta.db
+# rollbackd finishes it as well when it starts. Two of them at once would be wrong.
+RefuseManualStart=yes
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/okham/rollbackd --recover --audit-log=/var/log/okham/rollback/audit.jsonl
+# Waiting is better than a system that is half undone.
+TimeoutStartSec=10min
+
+[Install]
+WantedBy=sysinit.target

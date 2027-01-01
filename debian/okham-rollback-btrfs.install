@@ -1,0 +1,7 @@
+target/release/rb usr/local/bin
+target/release/rollbackd usr/libexec/okham
+systemd/rollbackd.service usr/lib/systemd/system
+systemd/rollbackd-recover.service usr/lib/systemd/system
+etc/rollbackd.conf etc/okham
+share/rollback/setup-volumes usr/share/okham/rollback
+share/rollback/volumes.md usr/share/okham/rollback

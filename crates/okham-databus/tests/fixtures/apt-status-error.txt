@@ -1,0 +1,2 @@
+pmstatus:broken:25.0000:Unpacking broken (amd64)
+pmerror:broken:50.0000:installed broken package post-installation script subprocess returned error exit status 1

@@ -1,0 +1,68 @@
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+strict_markers = true
+strict_config = true
+xfail_strict = true
+addopts = [
+  "-m",
+  "not system",
+]
+markers = [
+  # Pyramid layers (bottom to top)
+  "unit: Fast, isolated pure-logic tests with no external I/O (< 50 ms each, < 5 s total)",
+  "integration: Multi-component interaction tests over DESIGN.md UDS sockets/RPC and WAL stores",
+  "story: Executable story-contract tests mapped 1:1 to STORIES.md (145 stories across 9 planes)",
+  "system: Full-stack E2E tests requiring a disposable Debian container or VM (OKHAM_SYSTEM_TESTS=1)",
+
+  # Per-plane story markers (matching tests/stories/test_*.py)
+  "core: Cross-plane foundations stories (ST-CORE.1, ST-CORE.2a..2e, ST-CORE.3..ST-CORE.12)",
+  "objstore: L1 Query plane stories (ST-OBJ.1..ST-OBJ.20)",
+  "databus: L2 Output plane stories (ST-DAT.1..ST-DAT.17)",
+  "planbus: L3 Interaction plane stories (ST-PLN.1..ST-PLN.17)",
+  "rollback: L4 Reliability plane stories (ST-RLB.1..ST-RLB.19)",
+  "ctxmgr: L5 Memory plane stories (ST-CTX.1..ST-CTX.13)",
+  "caps: L6 Security plane stories (ST-CAP.1..ST-CAP.18)",
+  "compat: L7 Compatibility plane stories (ST-CMP.1..ST-CMP.11)",
+  "audit: L8 Audit plane stories (ST-AUD.1..ST-AUD.14)",
+
+  # Cross-cutting suites (applicable at any layer)
+  "property: Cross-cutting property-based and fuzz invariant tests (lattice axioms, bounds, round-trips)",
+  "security: Cross-cutting security tests (confused-deputy, sandboxing, grant isolation, redaction, tamper-evidence)",
+  "taint: Cross-cutting provenance taint propagation, anti-laundering, and command-sink gatekeeper tests",
+]
+filterwarnings = [
+  "error::pytest.PytestUnknownMarkWarning",
+]
+
+[tool.coverage.run]
+source = ["okham"]
+branch = true
+omit = [
+  "tests/*",
+  "*/__pycache__/*",
+]
+
+[tool.coverage.paths]
+source = [
+  "src/okham",
+  "okham",
+  "*/site-packages/okham",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+precision = 1
+exclude_lines = [
+  "pragma: no cover",
+  "if TYPE_CHECKING:",
+  "raise NotImplementedError",
+  "@(abc\\.)?abstractmethod",
+]
+
+[tool.coverage.html]
+directory = "htmlcov"

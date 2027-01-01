@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "What the audit log takes out, how long it keeps the rest, and what it does when it cannot write",
+  "type": "object",
+  "required": [
+    "schema",
+    "redaction",
+    "retention"
+  ],
+  "properties": {
+    "schema": {
+      "const": "audit.policy.v1"
+    },
+    "redaction": {
+      "type": "object",
+      "required": [
+        "redact_taint_labels",
+        "key_paths",
+        "regex_rules",
+        "entropy_threshold_bits",
+        "encrypt_raw_vault"
+      ],
+      "properties": {
+        "redact_taint_labels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "key_paths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "regex_rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "pattern"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pattern": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "entropy_threshold_bits": {
+          "type": "number",
+          "minimum": 3
+        },
+        "encrypt_raw_vault": {
+          "description": "Originals are not kept.",
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "retention": {
+      "type": "object",
+      "required": [
+        "human_log_ttl_d",
+        "raw_vault_ttl_d",
+        "segment_max_mb",
+        "key_rotation_d",
+        "anchor_interval_s",
+        "backpressure_mode"
+      ],
+      "properties": {
+        "human_log_ttl_d": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "raw_vault_ttl_d": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "segment_max_mb": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "key_rotation_d": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "anchor_interval_s": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "backpressure_mode": {
+          "type": "object",
+          "required": [
+            "mutation_and_security",
+            "read_telemetry"
+          ],
+          "properties": {
+            "mutation_and_security": {
+              "const": "fail_closed"
+            },
+            "read_telemetry": {
+              "const": "drop_with_gap_marker"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

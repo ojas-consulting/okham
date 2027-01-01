@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Whether the audit log is as it was written",
+  "type": "object",
+  "required": [
+    "schema",
+    "ok",
+    "status",
+    "records",
+    "first_seq",
+    "head",
+    "problem",
+    "anchors",
+    "warnings"
+  ],
+  "properties": {
+    "schema": {
+      "const": "audit.verify.v1"
+    },
+    "ok": {
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "VERIFIED",
+        "FAILED"
+      ]
+    },
+    "records": {
+      "description": "How many good records there are before the problem, if there is one.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "first_seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "head": {
+      "description": "The last good record.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "seq",
+        "segment_epoch",
+        "record_hash",
+        "ts",
+        "key_id"
+      ],
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "segment_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "record_hash": {
+          "type": "string",
+          "minLength": 64
+        },
+        "ts": {
+          "type": "string",
+          "minLength": 20
+        },
+        "key_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "problem": {
+      "description": "The first thing that is wrong. Nothing after it was checked.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "seq",
+        "segment_epoch",
+        "what"
+      ],
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "segment_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "what": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "anchors": {
+      "description": "How many of the anchors fit. Without one nobody can tell whether the end was cut off.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

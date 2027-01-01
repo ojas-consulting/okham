@@ -1,0 +1,4 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One JSON value that `databus fmt` was given, whatever it is"
+}

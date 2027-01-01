@@ -1,0 +1,37 @@
+# ST-CORE.8: privileged daemon. Runs as root, because it stops tasks. Its only capability is to
+# look at files that are closed to others: their tags say if a command may name them (ST-CAP.10).
+# Taint tags are written by `cap`.
+[Unit]
+Description=okham security plane (capsd)
+
+[Service]
+Type=notify
+ExecStart=/usr/libexec/okham/capsd --socket=/run/okham/caps/caps.sock --allow-user=okham-obj --allow-user=okham-ctx --audit-log=/var/log/okham/caps/audit.jsonl
+Restart=on-failure
+RestartSec=1
+WatchdogSec=30
+RuntimeDirectory=okham/caps
+# The key of the tokens is in there. It has to outlive a restart, or the tasks that run
+# would lose theirs. It is gone with the next boot, and so are the tasks.
+RuntimeDirectoryPreserve=yes
+StateDirectory=okham/caps
+StateDirectoryMode=0750
+# `cap` writes there, too.
+LogsDirectory=okham/caps
+LogsDirectoryMode=0700
+
+# No ProtectSystem= or ProtectControlGroups=: it writes task cgroups.
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+PrivateNetwork=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictAddressFamilies=AF_UNIX
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

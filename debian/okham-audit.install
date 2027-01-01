@@ -1,0 +1,11 @@
+target/release/audit-ingestd usr/libexec/okham
+target/release/audit-bridge usr/libexec/okham
+target/release/audit-queryd usr/libexec/okham
+target/release/audit usr/local/bin
+target/release/audit-admin usr/local/bin
+systemd/audit-ingestd.service usr/lib/systemd/system
+systemd/audit-queryd.service usr/lib/systemd/system
+systemd/audit-bridge.service usr/lib/systemd/system
+etc/okham.rules etc/audit/rules.d
+etc/audit-ingestd.conf etc/okham
+etc/audit-queryd.conf etc/okham

@@ -1,0 +1,52 @@
+#!/usr/bin/make -f
+# scripts/packages.sh calls this. The crates in Cargo.lock have to be there already
+# (cargo fetch, or cargo vendor): a package build has no network.
+
+export CARGO_TARGET_DIR := $(CURDIR)/target
+# The programs are the same wherever they were built.
+export RUSTFLAGS += --remap-path-prefix=$(CURDIR)=. --remap-path-prefix=$(CARGO_HOME)=cargo
+
+%:
+	dh $@ --with installsysusers
+
+override_dh_auto_configure override_dh_auto_clean:
+
+override_dh_auto_build:
+	cargo build --release --locked --offline
+	# The name that programs ask for. ldconfig would make it, but no package would own it.
+	cp target/release/libdatabus.so target/release/libdatabus.so.0
+
+# A plan can upgrade this package. A restart would end its step in the middle of dpkg, so
+# the postinst restarts planbusd when no plan runs.
+override_dh_installsystemd:
+	dh_installsystemd -pokham-planbus --no-stop-on-upgrade
+	# All tasks are in this slice, so a restart of it at an upgrade would end them. It is there
+	# as soon as something is in it.
+	dh_installsystemd -pokham-common --no-start --no-stop-on-upgrade
+	# rollbackd finishes an undo as well when it starts. Two of them at once would be wrong.
+	dh_installsystemd -pokham-rollback-btrfs -pokham-rollback-zfs --no-start rollbackd-recover.service
+	dh_installsystemd -pokham-rollback-btrfs -pokham-rollback-zfs rollbackd.service
+	dh_installsystemd --remaining-packages
+
+# scripts/check.sh and testbed/ci.sh run the tests.
+override_dh_auto_test:
+
+# The shims are links in the package, made as `compat link` makes them anywhere.
+execute_after_dh_install:
+	mv debian/okham-compat/usr/local/okham/okham-shim debian/okham-compat/usr/local/okham/shim
+	target/release/compat --root=debian/okham-compat link
+
+# Every package refuses to be installed beside the older agentos: apt can begin with any of them.
+execute_before_dh_installdeb:
+	for package in $$(dh_listpackages); do \
+		cp debian/no-agentos-here.sh debian/$$package.preinst; \
+	done
+
+# Sources on a Windows drive have no useful modes.
+execute_after_dh_fixperms:
+	chmod 0755 debian/okham-planbus/usr/share/okham/planbus/restart-planbusd \
+		debian/okham-planbus/etc/needrestart/restart.d/planbusd.service \
+		debian/okham-rollback-*/usr/share/okham/rollback/setup-volumes
+
+# The commands are in /usr/local/bin on purpose. This would refuse files there.
+override_dh_usrlocal:

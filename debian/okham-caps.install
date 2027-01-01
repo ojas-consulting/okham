@@ -1,0 +1,4 @@
+target/release/cap usr/local/bin
+target/release/cap-human usr/local/bin
+target/release/capsd usr/libexec/okham
+systemd/capsd.service usr/lib/systemd/system

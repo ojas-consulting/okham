@@ -1,0 +1,24 @@
+dlstatus:1:0.0000:Retrieving file 1 of 2
+dlstatus:1:0.0000:Retrieving file 1 of 2
+dlstatus:1:0.0000:Retrieving file 1 of 2
+dlstatus:1:0.0000:Retrieving file 1 of 2
+dlstatus:1:0.0000:Retrieving file 1 of 2
+dlstatus:1:2.6130:Retrieving file 1 of 2
+dlstatus:2:19.0714:Retrieving file 2 of 2
+dlstatus:2:19.0714:Retrieving file 2 of 2
+dlstatus:2:20.0832:Retrieving file 2 of 2
+dlstatus:2:100.0000:Retrieving file 2 of 2
+pmstatus:dpkg-exec:0.0000:Running dpkg
+pmstatus:libwrap0:0.0000:Preparing libwrap0 (amd64)
+pmstatus:libwrap0:11.1111:Unpacking libwrap0 (amd64)
+pmstatus:libwrap0:22.2222:Installing libwrap0 (amd64)
+pmstatus:socat:22.2222:Preparing socat (amd64)
+pmstatus:socat:33.3333:Unpacking socat (amd64)
+pmstatus:socat:44.4444:Installing socat (amd64)
+pmstatus:dpkg-exec:44.4444:Running dpkg
+pmstatus:libwrap0:44.4444:Preparing to configure libwrap0 (amd64)
+pmstatus:libwrap0:55.5556:Configuring libwrap0 (amd64)
+pmstatus:libwrap0:66.6667:Installed libwrap0 (amd64)
+pmstatus:socat:66.6667:Preparing to configure socat (amd64)
+pmstatus:socat:77.7778:Configuring socat (amd64)
+pmstatus:socat:88.8889:Installed socat (amd64)

@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "What the cap command says when it has done something",
+  "type": "object",
+  "required": [
+    "ok",
+    "schema"
+  ],
+  "properties": {
+    "ok": {
+      "const": true
+    },
+    "schema": {
+      "const": "caps.answer.v1"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cgroup_path": {
+      "type": "string"
+    },
+    "apparmor_profile": {
+      "type": "string"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "revoked": {
+      "const": true
+    },
+    "command": {
+      "type": "string"
+    },
+    "capabilities": {
+      "type": "object"
+    },
+    "budgets": {
+      "type": "object",
+      "required": [
+        "wall_time_s",
+        "cpu_s",
+        "mem_mb",
+        "pids"
+      ],
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "used": {
+      "type": "object",
+      "properties": {
+        "pids": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mem_mb": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cpu_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "unit": {
+      "type": "string"
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "apparmor": {
+      "type": "string"
+    },
+    "path": {
+      "type": "string"
+    },
+    "tag": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "grant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state": {
+      "enum": [
+        "pending_human",
+        "approved",
+        "denied",
+        "used",
+        "expired"
+      ]
+    },
+    "why": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "grants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "grant_id",
+          "state",
+          "asked_at",
+          "starts_with"
+        ],
+        "properties": {
+          "grant_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "pending_human",
+              "approved",
+              "denied",
+              "used",
+              "expired"
+            ]
+          },
+          "why": {
+            "type": "string"
+          },
+          "asked_at": {
+            "type": "string"
+          },
+          "starts_with": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "older": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "additionalProperties": false
+}

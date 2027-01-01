@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The last line of a stream that went well",
+  "type": "object",
+  "required": [
+    "ok",
+    "schema",
+    "kind",
+    "exit_code",
+    "records_emitted",
+    "records_spilled",
+    "handle",
+    "duration_ms",
+    "stderr_bytes",
+    "taint_max"
+  ],
+  "properties": {
+    "ok": {
+      "const": true
+    },
+    "schema": {
+      "const": "databus.summary.v1"
+    },
+    "kind": {
+      "const": "summary"
+    },
+    "exit_code": {
+      "type": "integer"
+    },
+    "records_emitted": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "records_spilled": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "handle": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "stderr_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "taint_max": {
+      "enum": [
+        "trusted_system",
+        "user_human",
+        "agent_internal",
+        "external",
+        "restricted_secret"
+      ]
+    }
+  }
+}

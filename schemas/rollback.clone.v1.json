@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "What became of a copy of the system",
+  "type": "object",
+  "required": [
+    "schema",
+    "clone_id"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rollback.clone.v1"
+    },
+    "clone_id": {
+      "type": "string"
+    },
+    "degraded": {
+      "description": "It is only a layer above the system. If it becomes real, nobody can take that back.",
+      "const": true
+    },
+    "exit_code": {
+      "description": "Of the command that ran in it.",
+      "type": "integer"
+    },
+    "output": {
+      "type": "string"
+    },
+    "diff_handle": {
+      "description": "Every file that is different in it now, with change and path.",
+      "type": "string"
+    },
+    "promoted": {
+      "description": "It is the system now. Nothing was started for it.",
+      "const": true
+    },
+    "pre_promote_snapshot_id": {
+      "description": "The state before. null if it changed no files, or if that had happened already.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "after_id": {
+      "description": "The state after. An undo between both takes back only this.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "became": {
+      "description": "What is different now, as rollback.diff.v1. Logs and caches are not named.",
+      "type": "object"
+    },
+    "left": {
+      "description": "What of the clone is not in the system, and why.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "others": {
+      "description": "What others have changed in the meantime. The clone was tried without that.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "outside": {
+      "description": "Files that an undo does not take back.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "start": {
+      "description": "Units that start at every boot from now on, and do not run yet.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "destroyed": {
+      "const": true
+    },
+    "bytes_reclaimed": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false
+}

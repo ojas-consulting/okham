@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "How long snapshots stay",
+  "type": "object",
+  "required": [
+    "keep_last_n_per_task",
+    "passed_ttl_s",
+    "failed_ttl_s",
+    "speculative_ttl_s",
+    "high_watermark_pct",
+    "low_watermark_pct",
+    "protect_pinned",
+    "protect_pending_merge"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rollback.gc_policy.v1"
+    },
+    "keep_last_n_per_task": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "passed_ttl_s": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "failed_ttl_s": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "speculative_ttl_s": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "high_watermark_pct": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "low_watermark_pct": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "protect_pinned": {
+      "type": "boolean"
+    },
+    "protect_pending_merge": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}

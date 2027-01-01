@@ -1,0 +1,32 @@
+[package]
+name = "okham-libdatabus"
+description = "Output plane: libdatabus.so, records and errors for C programs (ST-DAT.7)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+# Its functions are for C. Rust programs use okham-databus. The docs are databus.h, and
+# would have the same name as those of the databus program.
+[lib]
+name = "databus"
+crate-type = ["cdylib"]
+doc = false
+test = false
+doctest = false
+
+[dependencies]
+okham-core = { path = "../okham-core" }
+okham-databus = { path = "../okham-databus" }
+
+# As in the workspace, but `deny` instead of `forbid` for unsafe code: pointers from C
+# cannot be read without. DESIGN.md ADR-31.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
